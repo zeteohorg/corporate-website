@@ -74,6 +74,19 @@
 		}
 	},
 	{
+		"id": "approval-pack",
+		"path": "/approval-pack/",
+		"langs": ["ja"],
+		"label": {
+			"en": "Approval pack (Japanese)",
+			"ja": "導入検討資料"
+		},
+		"nav": {
+			"group": "resources",
+			"order": 3
+		}
+	},
+	{
 		"id": "company",
 		"path": "/company/",
 		"langs": ["en", "ja"],
