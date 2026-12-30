@@ -212,5 +212,18 @@
 			"group": "resources",
 			"order": 9
 		}
+	},
+	{
+		"id": "embed",
+		"path": "/embed/",
+		"langs": ["en", "ja"],
+		"label": {
+			"en": "Build it in",
+			"ja": "製品への組み込み"
+		},
+		"nav": {
+			"group": "embed",
+			"order": 1
+		}
 	}
 ]
