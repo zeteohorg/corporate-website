@@ -5,6 +5,7 @@
 	import { trackClick } from '$lib/analytics';
 	import { TOP_EVENTS, TOP_LINKS, topHref } from '$lib/config/top';
 	import { otherLanguage, otherLanguagePath } from '$lib/utils/language';
+	import { pageLink } from '$lib/components/guide/guide';
 	import { navGroups } from '$lib/pages/registry';
 	import { mobileMenuOpen } from '$lib/stores/top';
 	import Logo from '../Logo.svelte';
@@ -18,10 +19,11 @@
 	const groups = $derived(navGroups(lang));
 	const places = $derived(groups.find(({ group }) => group === 'places')?.items ?? []);
 	const products = $derived(groups.find(({ group }) => group === 'products')?.items ?? []);
+	// One link to the index page stands for all the guides.
 	const otherPages = $derived(
 		groups
 			.filter(({ group }) => group !== 'places' && group !== 'products')
-			.flatMap(({ items }) => items)
+			.flatMap(({ group, items }) => (group === 'guides' ? [pageLink('guides', lang)] : items))
 	);
 
 	// A native modal dialog: while closed its links stay in the HTML, but are

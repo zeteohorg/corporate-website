@@ -88,6 +88,15 @@ describe('breadcrumbs', () => {
 		});
 	});
 
+	it('puts an index page between home and the pages below it', () => {
+		const steps = breadcrumbs('/guides/beacon-upkeep/', 'ja')?.itemListElement;
+		expect(steps?.map(({ position, item }) => [position, item])).toEqual([
+			[1, 'https://example.com/ja/'],
+			[2, 'https://example.com/ja/guides/'],
+			[3, 'https://example.com/ja/guides/beacon-upkeep/']
+		]);
+	});
+
 	it.each(['/', ''])('is empty for the home page (%j)', (path) => {
 		expect(breadcrumbs(path, 'en', list)).toBeUndefined();
 	});

@@ -58,15 +58,16 @@ export function webPage(path: string, lang: Language, list?: Page[]) {
 	};
 }
 
-/** Home, then the page. Undefined for the home page and for unknown paths. */
+/** Home, the page one level up if there is one, then the page. Undefined for the home page and for unknown paths. */
 export function breadcrumbs(path: string, lang: Language, list?: Page[]) {
 	const home = findPage('/', lang, list);
 	const page = findPage(path, lang, list);
 	if (!home || !page || page === home) return undefined;
+	const parent = findPage(page.path.replace(/[^/]+\/$/, ''), lang, list) ?? home;
 	return {
 		'@context': CONTEXT,
 		'@type': 'BreadcrumbList',
-		itemListElement: [home, page].map((item, index) => ({
+		itemListElement: [...new Set([home, parent, page])].map((item, index) => ({
 			'@type': 'ListItem',
 			position: index + 1,
 			name: item.label[lang],
