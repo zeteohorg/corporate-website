@@ -26,7 +26,9 @@ function known(value: unknown, allowed: readonly string[]): string | undefined {
 	return typeof value === 'string' && allowed.includes(value) ? value : 'other';
 }
 
-const POST_PATH = /^\/(blog|news)\/[a-z0-9-]+\/$/;
+// Every post is named after its date, with a number when a day has several. Free text or a longer
+// number could be a name or a phone number.
+const POST_PATH = /^\/(blog|news)\/20\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])(-\d{1,2})?\/$/;
 
 /** Path of one of the site's pages, without the query and fragment. */
 function pagePath(value: unknown): string | undefined {

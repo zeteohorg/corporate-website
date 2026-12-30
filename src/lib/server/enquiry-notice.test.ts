@@ -93,7 +93,13 @@ describe('buildNotice', () => {
 		'/090-1234-5678',
 		'/en/090-1234-5678/',
 		'/hanako@example.com',
-		'/ja/blog/hanako@example.com/'
+		'/ja/blog/hanako@example.com/',
+		'/ja/news/hanako/',
+		'/ja/news/090-1234-5678/',
+		'/ja/news/0901-23-4567/',
+		'/ja/news/0312-34-56/',
+		'/ja/news/2026-06-09-hanako/',
+		'/ja/news/2026-06-09-09012345678/'
 	];
 
 	it.each(Object.entries(FIELDS))('never shows an unknown value of %s', (field, line) => {
@@ -113,7 +119,7 @@ describe('buildNotice', () => {
 		['inquiry-type', 'Inquiry type', INQUIRY_TYPES],
 		['lang', 'Language', FORM_LANGUAGES],
 		['sf_door', 'Door', DOORS.filter(Boolean)],
-		['sf_page', 'Page', [...prerenderEntries(), '/ja/news/2026-06-09/', '/en/blog/a-post-2/']],
+		['sf_page', 'Page', [...prerenderEntries(), '/ja/news/2026-06-09/', '/en/blog/2026-06-09-2/']],
 		['hear-about-us', 'Heard about us', SOURCES]
 	])('shows every real value of %s', (field, label, values) => {
 		for (const value of values) {

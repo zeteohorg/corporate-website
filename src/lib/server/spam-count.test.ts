@@ -126,14 +126,67 @@ describe('spam-count function', () => {
 	});
 
 	it.each([
-		['is unreachable', () => Promise.reject(new Error(`api-secret ${PERSONAL}`))],
-		['refuses the token', async () => new Response(PERSONAL, { status: 401 })],
-		['answers with no JSON', async () => new Response(PERSONAL)]
-	])('neither throws nor logs content when the API %s', async (_, answer) => {
+		[
+			'is unreachable',
+			() => Promise.reject(new Error(`api-secret ${PERSONAL}`)),
+			'the host API request failed (Error)'
+		],
+		[
+			'refuses the token',
+			async () => new Response(PERSONAL, { status: 401 }),
+			'the host API answered 401'
+		],
+		[
+			'answers with no JSON',
+			async () => new Response(PERSONAL),
+			'the host API request failed (SyntaxError)'
+		],
+		[
+			'no longer has the form',
+			async () => Response.json([{ id: 'x', name: PERSONAL }]),
+			'the site has no form named contact-form'
+		]
+	])('posts the reason, without any content, when the API %s', async (_, answer, reason) => {
 		fetcher.mockImplementationOnce(answer);
 		await onSchedule();
 		expect(logged).toHaveLength(1);
 		expect(logged[0]).toMatch(/^Spam count: failed: /);
 		expect(logged[0]).not.toMatch(/secret|hanako/);
+		expect(notices.map(({ text }) => text)).toEqual([`The spam check failed: ${reason}`]);
+	});
+
+	it('does not post the message of an error from elsewhere', async () => {
+		store.get.mockRejectedValue(new Error(PERSONAL));
+		await onSchedule();
+		expect(notices.map(({ text }) => text)).toEqual([
+			'The spam check failed: see the function log'
+		]);
+	});
+
+	it('uses one transaction per day for the failure notice', async () => {
+		vi.useFakeTimers({ toFake: ['Date'] });
+		store.get.mockRejectedValue(new Error('down'));
+		try {
+			for (const time of [DAY_1, DAY_1 + 3_600_000, DAY_2]) {
+				vi.setSystemTime(time);
+				await onSchedule();
+			}
+		} finally {
+			vi.useRealTimers();
+		}
+		const [first, retry, nextDay] = notices.map(({ url }) => url);
+		expect(first).toMatch(/\/spam-check-failed-2026-01-01$/);
+		expect(retry).toBe(first);
+		expect(nextDay).toMatch(/\/spam-check-failed-2026-01-02$/);
+	});
+
+	it('does not throw when the failure notice fails too', async () => {
+		store.get.mockRejectedValue(new Error('down'));
+		matrixStatus = 500;
+		await onSchedule();
+		expect(logged).toEqual([
+			'Spam count: failed: down',
+			'Spam count: failure notice not sent: Matrix returned 500'
+		]);
 	});
 });
