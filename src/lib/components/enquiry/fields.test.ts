@@ -21,6 +21,7 @@ it.each(['a', 'a@b', 'a b@example.com', '@example.com'])('rejects the address %s
 it.each([
 	['?door=embed', 'embed'],
 	['?utm_source=x&door=site', 'site'],
+	['?door=quote', 'quote'],
 	['', ''],
 	['?door=', ''],
 	['?door=other', ''],
@@ -30,10 +31,13 @@ it.each([
 	expect(parseDoor(new URLSearchParams(query))).toBe(door);
 });
 
-it.each(['site', 'embed', ''] as const)('sends the path without query, and door "%s"', (door) => {
-	const data = form(['sf_door', 'old'], ['site-type[]', 'factory'], ['site-type[]', 'other']);
-	const body = new URLSearchParams(buildBody(data, '/en/company/?utm_source=x#poc', door));
-	expect(body.getAll('sf_page')).toEqual(['/en/company/']);
-	expect(body.getAll('sf_door')).toEqual([door]);
-	expect(body.getAll('site-type[]')).toEqual(['factory', 'other']);
-});
+it.each(['site', 'embed', 'quote', ''] as const)(
+	'sends the path without query, and door "%s"',
+	(door) => {
+		const data = form(['sf_door', 'old'], ['site-type[]', 'factory'], ['site-type[]', 'other']);
+		const body = new URLSearchParams(buildBody(data, '/en/company/?utm_source=x#poc', door));
+		expect(body.getAll('sf_page')).toEqual(['/en/company/']);
+		expect(body.getAll('sf_door')).toEqual([door]);
+		expect(body.getAll('site-type[]')).toEqual(['factory', 'other']);
+	}
+);

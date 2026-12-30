@@ -12,15 +12,15 @@ export const SOURCES = [
 	'event',
 	'other'
 ] as const;
-export const DOORS = ['site', 'embed', ''] as const;
+export const DOORS = ['site', 'embed', 'quote', ''] as const;
 
 export type Door = (typeof DOORS)[number];
 export type FieldErrors = Partial<Record<string, 'required' | 'invalidEmail'>>;
 
 /** The door named in the address (`?door=embed`); '' when missing or unknown. */
 export function parseDoor(params: URLSearchParams): Door {
-	const door = params.get('door');
-	return door === 'site' || door === 'embed' ? door : '';
+	const value = params.get('door');
+	return DOORS.find((door) => door === value) ?? '';
 }
 
 export function validate(data: FormData): FieldErrors {
