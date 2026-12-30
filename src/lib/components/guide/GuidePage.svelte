@@ -12,7 +12,10 @@
 	const lang = $derived(page.params.lang === 'ja' ? 'ja' : 'en');
 	const t = $derived(copy[lang]);
 	const canonicalUrl = $derived(SITE_ORIGIN + pageLink(content.pageId, lang).href);
-	const related = $derived(content.related.map((id) => pageLink(id, lang)));
+	const related = $derived([
+		...content.related.map((id) => pageLink(id, lang)),
+		...(content.posts ?? [])
+	]);
 
 	const cellClass = 'border-z-border border px-3 py-2.5 align-top';
 </script>
