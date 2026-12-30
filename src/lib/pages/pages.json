@@ -87,6 +87,19 @@
 		}
 	},
 	{
+		"id": "tunnels",
+		"path": "/industries/tunnels/",
+		"langs": ["ja"],
+		"label": {
+			"en": "Tunnels (Japanese)",
+			"ja": "トンネル・地下"
+		},
+		"nav": {
+			"group": "places",
+			"order": 7
+		}
+	},
+	{
 		"id": "blog",
 		"path": "/blog/",
 		"langs": ["en", "ja"],
