@@ -147,5 +147,18 @@
 			"group": "resources",
 			"order": 4
 		}
+	},
+	{
+		"id": "beacon-upkeep",
+		"path": "/guides/beacon-upkeep/",
+		"langs": ["ja"],
+		"label": {
+			"en": "Beacon upkeep (Japanese)",
+			"ja": "ビーコンの設置と保守"
+		},
+		"nav": {
+			"group": "resources",
+			"order": 5
+		}
 	}
 ]
