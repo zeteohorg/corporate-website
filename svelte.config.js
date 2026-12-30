@@ -4,36 +4,18 @@ import rehypeSlug from 'rehype-slug';
 import remarkToc from 'remark-toc';
 import rehypeUnwrapImages from 'rehype-unwrap-images';
 import adapter from '@sveltejs/adapter-netlify';
+import pages from './src/lib/pages/pages.json' with { type: 'json' };
 
 const LANGUAGES = ['en', 'ja'];
-const ROUTES = [
-	'',
-	'blog',
-	'news',
-	'company',
-	'privacy-policy',
-	'press',
-	'industries/construction',
-	'industries/factory',
-	'industries/logistics'
-];
 
+// Static pages come from the page registry (typed access: src/lib/pages/registry.ts)
 function generateEntries() {
-	const entries = ['*'];
-
-	// Add language root paths
-	LANGUAGES.forEach((lang) => {
-		entries.push(`/${lang}`);
-	});
-
-	// Add all static routes with language prefixes
-	LANGUAGES.forEach((lang) => {
-		ROUTES.forEach((route) => {
-			entries.push(`/${lang}/${route}`);
-		});
-	});
-
-	return entries;
+	return [
+		'*',
+		...LANGUAGES.flatMap((lang) =>
+			pages.filter((page) => page.langs.includes(lang)).map((page) => `/${lang}${page.path}`)
+		)
+	];
 }
 
 const config = {

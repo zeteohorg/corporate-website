@@ -1,11 +1,13 @@
 import * as sitemap from 'super-sitemap';
 import type { RequestHandler } from '@sveltejs/kit';
 import { SITE_ORIGIN } from '$lib/origin';
+import { alternatesFor, pageByPath } from '$lib/pages/registry';
 import * as YAML from 'yaml';
 
 type ParsedPost = { slug: string; lang: string; lastmod: string };
 
 const withSlash = (path: string) => (path.endsWith('/') ? path : `${path}/`);
+const withoutLang = (path: string) => path.replace(/^\/(en|ja)(?=\/|$)/, '');
 
 function parseModules(modules: Record<string, unknown>): ParsedPost[] {
 	const posts: ParsedPost[] = [];
@@ -72,11 +74,16 @@ export const GET: RequestHandler = async () => {
 	for (const { slug, lang } of blogPosts) blog.validPaths.add(`/${lang}/blog/${slug}`);
 	for (const { slug, lang } of newsPosts) news.validPaths.add(`/${lang}/news/${slug}`);
 
-	// Blog/news paths exist only for the languages the post was written in.
+	// Blog/news paths exist only for the languages the post was written in,
+	// static pages for the languages listed in the page registry.
 	const exists = (path: string) => {
 		if (/^\/(en|ja)\/blog\/.+$/.test(path)) return blog.validPaths.has(path);
 		if (/^\/(en|ja)\/news\/.+$/.test(path)) return news.validPaths.has(path);
-		return true;
+		const pagePath = withoutLang(path);
+		return (
+			pageByPath(pagePath)?.sitemap !== false &&
+			alternatesFor(pagePath).some((a) => a.path === withSlash(path))
+		);
 	};
 
 	return await sitemap.response({
@@ -103,11 +110,19 @@ export const GET: RequestHandler = async () => {
 						?.filter((a) => exists(a.path))
 						.map((a) => ({ ...a, path: withSlash(a.path) }));
 					const en = alternates?.find((a) => a.lang === 'en');
+					// Static pages: the same alternates as the hreflang tags on the page.
+					const registered = alternatesFor(withoutLang(p.path)).map((a) => ({
+						lang: a.hreflang,
+						path: a.path
+					}));
 					return {
 						...p,
 						path: withSlash(p.path),
-						alternates:
-							alternates && en ? [...alternates, { lang: 'x-default', path: en.path }] : alternates
+						alternates: registered.length
+							? registered
+							: alternates && en
+								? [...alternates, { lang: 'x-default', path: en.path }]
+								: alternates
 					};
 				})
 	});

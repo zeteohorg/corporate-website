@@ -1,0 +1,115 @@
+[
+	{
+		"id": "home",
+		"path": "/",
+		"langs": ["en", "ja"],
+		"label": {
+			"en": "Home",
+			"ja": "ホーム"
+		}
+	},
+	{
+		"id": "factory",
+		"path": "/industries/factory/",
+		"langs": ["en", "ja"],
+		"label": {
+			"en": "Factories",
+			"ja": "工場"
+		},
+		"nav": {
+			"group": "places",
+			"order": 1
+		}
+	},
+	{
+		"id": "construction",
+		"path": "/industries/construction/",
+		"langs": ["en", "ja"],
+		"label": {
+			"en": "Construction",
+			"ja": "建設"
+		},
+		"nav": {
+			"group": "places",
+			"order": 2
+		}
+	},
+	{
+		"id": "logistics",
+		"path": "/industries/logistics/",
+		"langs": ["en", "ja"],
+		"label": {
+			"en": "Logistics",
+			"ja": "物流"
+		},
+		"nav": {
+			"group": "places",
+			"order": 3
+		}
+	},
+	{
+		"id": "blog",
+		"path": "/blog/",
+		"langs": ["en", "ja"],
+		"label": {
+			"en": "Blog",
+			"ja": "ブログ"
+		},
+		"nav": {
+			"group": "resources",
+			"order": 1
+		}
+	},
+	{
+		"id": "news",
+		"path": "/news/",
+		"langs": ["en", "ja"],
+		"label": {
+			"en": "News",
+			"ja": "ニュース"
+		},
+		"nav": {
+			"group": "resources",
+			"order": 2
+		}
+	},
+	{
+		"id": "company",
+		"path": "/company/",
+		"langs": ["en", "ja"],
+		"label": {
+			"en": "Company",
+			"ja": "会社情報"
+		},
+		"nav": {
+			"group": "company",
+			"order": 1
+		}
+	},
+	{
+		"id": "press",
+		"path": "/press/",
+		"langs": ["en", "ja"],
+		"label": {
+			"en": "Press",
+			"ja": "プレス"
+		},
+		"nav": {
+			"group": "company",
+			"order": 2
+		}
+	},
+	{
+		"id": "privacy-policy",
+		"path": "/privacy-policy/",
+		"langs": ["en", "ja"],
+		"label": {
+			"en": "Privacy Policy",
+			"ja": "プライバシーポリシー"
+		},
+		"nav": {
+			"group": "legal",
+			"order": 1
+		}
+	}
+]
