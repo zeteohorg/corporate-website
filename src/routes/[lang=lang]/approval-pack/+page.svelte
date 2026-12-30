@@ -78,8 +78,8 @@
 			{@render intro(t.overview, 'overview')}
 			<h3 class="mt-6 font-bold">{t.overview.listTitle}</h3>
 			<ul class="mt-2 list-disc space-y-1 pl-6">
-				{#each t.overview.benefits as { title, body } (title)}
-					<li><strong>{title}</strong>：{body}</li>
+				{#each t.overview.benefits as { label, fact } (label)}
+					<li><strong>{label}</strong>：<Fact id={fact} /></li>
 				{/each}
 			</ul>
 		</section>
