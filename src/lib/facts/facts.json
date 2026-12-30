@@ -1,0 +1,328 @@
+[
+	{
+		"id": "positioning-accuracy",
+		"kind": "figure",
+		"value": "1-3",
+		"unit": "m",
+		"text": { "en": "1–3 m accuracy", "ja": "測位精度1-3m" },
+		"condition": { "en": "(TRAILS and Astra)", "ja": "（TRAILS・Astra共通）" },
+		"usedIn": ["src/lib/i18n/translations/top.ts"]
+	},
+	{
+		"id": "moving-train-accuracy",
+		"kind": "figure",
+		"value": "3",
+		"unit": "m",
+		"text": {
+			"en": "Error consistently within 3 m inside a Shinkansen traveling at 285 km/h",
+			"ja": "走行中の新幹線車内（285km/h）で誤差3m以内を継続して達成"
+		},
+		"usedIn": ["src/lib/i18n/translations/top.ts"]
+	},
+	{
+		"id": "moving-train-speed",
+		"kind": "figure",
+		"value": "285",
+		"unit": "km/h",
+		"text": {
+			"en": "inside a Shinkansen traveling at 285 km/h",
+			"ja": "走行中の新幹線車内（285km/h）"
+		},
+		"usedIn": ["src/lib/i18n/translations/top.ts"]
+	},
+	{
+		"id": "moving-train-announcement-date",
+		"kind": "statement",
+		"text": { "en": "Announced June 2026", "ja": "2026年6月発表" },
+		"usedIn": ["src/lib/i18n/translations/top.ts"]
+	},
+	{
+		"id": "benchmark-trajectory-error",
+		"kind": "figure",
+		"value": "2.69",
+		"unit": "m",
+		"text": {
+			"en": "Lowest ATE (2.69 m) against state-of-the-art inertial odometry methods (RoNIN, TLIO, MambaIO and others) under identical conditions",
+			"ja": "慣性オドメトリの最先端手法（RoNIN、TLIO、MambaIO等）と同一条件で比較し、ATE 2.69mで最小"
+		},
+		"usedIn": ["src/lib/i18n/translations/top.ts"]
+	},
+	{
+		"id": "existing-devices-precision",
+		"kind": "statement",
+		"text": {
+			"en": "turn existing mobile devices into high-precision spatial sensors",
+			"ja": "既存のデバイスのみでセンチメートル単位の動態を捉え"
+		},
+		"usedIn": ["src/lib/i18n/translations/company.ts"]
+	},
+	{
+		"id": "patent-granted",
+		"kind": "statement",
+		"text": {
+			"en": "Patent granted under Japan's Super Accelerated Examination",
+			"ja": "スーパー早期審査にて特許査定済み"
+		},
+		"usedIn": ["src/lib/i18n/translations/top.ts", "src/lib/i18n/translations/company.ts"]
+	},
+	{
+		"id": "no-infrastructure",
+		"kind": "statement",
+		"text": { "en": "No infrastructure to install.", "ja": "設備の設置は不要です。" },
+		"usedIn": [
+			"src/lib/i18n/translations/top.ts",
+			"src/lib/i18n/translations/company.ts",
+			"src/lib/i18n/translations/factory.ts",
+			"src/lib/i18n/translations/construction.ts",
+			"src/lib/i18n/translations/logistics.ts"
+		]
+	},
+	{
+		"id": "no-installation-work",
+		"kind": "statement",
+		"text": {
+			"en": "With no installation work needed, getting started takes far less time.",
+			"ja": "設置工事が不要なため、導入までの期間を大幅に短縮できます。"
+		},
+		"usedIn": ["src/lib/i18n/translations/top.ts", "src/lib/i18n/translations/how-it-works.ts"]
+	},
+	{
+		"id": "setup-steps",
+		"kind": "figure",
+		"value": "3",
+		"unit": "steps",
+		"text": { "en": "Simple 3-Step Implementation", "ja": "シンプルな3ステップ導入" },
+		"usedIn": ["src/lib/i18n/translations/how-it-works.ts"]
+	},
+	{
+		"id": "setup-by-zeteoh",
+		"kind": "statement",
+		"text": { "en": "Zeteoh handles the setup", "ja": "Zeteohで設定作業" },
+		"usedIn": ["src/lib/i18n/translations/how-it-works.ts"]
+	},
+	{
+		"id": "setup-duration",
+		"kind": "statement",
+		"text": {
+			"en": "No need for million-yen systems or months-long installations.",
+			"ja": "何百万円もする専用システムは不要で、導入にかかる期間もわずか数日です。"
+		},
+		"usedIn": ["src/lib/i18n/translations/company.ts"]
+	},
+	{
+		"id": "immediate-visualization",
+		"kind": "statement",
+		"text": {
+			"en": "You can immediately visualize your team's movement and take the first step toward improvement.",
+			"ja": "すぐに現場の「動き」を可視化し、改善の第一歩を踏み出せます。"
+		},
+		"usedIn": ["src/lib/i18n/translations/how-it-works.ts"]
+	},
+	{
+		"id": "no-upfront-investment",
+		"kind": "statement",
+		"text": { "en": "No expensive upfront investment.", "ja": "高額な初期投資は不要。" },
+		"usedIn": ["src/lib/i18n/translations/how-it-works.ts"]
+	},
+	{
+		"id": "smartphone-only",
+		"kind": "statement",
+		"text": {
+			"en": "Indoor positioning where GPS can't reach, with just a smartphone",
+			"ja": "スマホのみで、GPSの届かない場所でも位置を測る"
+		},
+		"usedIn": [
+			"src/lib/i18n/translations/top.ts",
+			"src/lib/i18n/translations/press.ts",
+			"src/lib/i18n/translations/company.ts"
+		]
+	},
+	{
+		"id": "supported-devices",
+		"kind": "statement",
+		"text": {
+			"en": "For devices, choose either smartphones or the Astra spatial AI camera.",
+			"ja": "デバイスはスマホまたは空間AIカメラ「Astra」のどちらかをお選びください。"
+		},
+		"usedIn": ["src/lib/i18n/translations/how-it-works.ts"]
+	},
+	{
+		"id": "floor-plans-needed",
+		"kind": "statement",
+		"text": {
+			"en": "Have your site's floor plans ready.",
+			"ja": "現場のレイアウト図面をご用意ください。"
+		},
+		"usedIn": ["src/lib/i18n/translations/how-it-works.ts", "src/lib/i18n/translations/top.ts"]
+	},
+	{
+		"id": "trails-availability",
+		"kind": "statement",
+		"text": { "en": "Available now", "ja": "提供中" },
+		"usedIn": ["src/lib/i18n/translations/top.ts"]
+	},
+	{
+		"id": "astra-availability",
+		"kind": "statement",
+		"text": { "en": "PoC open", "ja": "PoC受付中" },
+		"usedIn": ["src/lib/i18n/translations/top.ts"]
+	},
+	{
+		"id": "astra-development-stage",
+		"kind": "statement",
+		"text": {
+			"en": "The Astra spatial AI camera is currently in development.",
+			"ja": "空間AIカメラ「Astra」は現在開発中です。"
+		},
+		"condition": {
+			"en": "the actual product specifications may differ.",
+			"ja": "実際の製品仕様とは異なる場合があります。"
+		},
+		"usedIn": [
+			"src/lib/i18n/translations/factory.ts",
+			"src/lib/i18n/translations/construction.ts",
+			"src/lib/i18n/translations/logistics.ts"
+		]
+	},
+	{
+		"id": "astra-images",
+		"kind": "statement",
+		"text": {
+			"en": "Images show a design-stage prototype. The final product may differ.",
+			"ja": "掲載の画像は設計段階のものです。実際の製品とは異なる場合があります。"
+		},
+		"usedIn": ["src/lib/i18n/translations/top.ts"]
+	},
+	{
+		"id": "astra-chest-mounted",
+		"kind": "statement",
+		"text": {
+			"en": "Chest-mounted egocentric video captures hand movements and how each check is done, exactly as it happens.",
+			"ja": "胸元に装着したカメラのエゴセントリック映像で、手の動きや確認の仕方をそのまま残します。"
+		},
+		"usedIn": ["src/lib/i18n/translations/top.ts"]
+	},
+	{
+		"id": "astra-synced-video",
+		"kind": "statement",
+		"text": {
+			"en": "Video is recorded in sync with positioning data.",
+			"ja": "映像は測位データと同期して記録。"
+		},
+		"usedIn": ["src/lib/i18n/translations/top.ts"]
+	},
+	{
+		"id": "astra-hand-pose",
+		"kind": "statement",
+		"text": { "en": "3D hand pose estimation", "ja": "3Dハンドポーズ推定" },
+		"condition": {
+			"en": "This page, including 3D hand pose estimation, shows possible uses, and the actual product specifications may differ.",
+			"ja": "3Dハンドポーズ推定を含め、掲載の内容は活用イメージであり、実際の製品仕様とは異なる場合があります。"
+		},
+		"usedIn": ["src/lib/i18n/translations/top.ts", "src/lib/i18n/translations/factory.ts"]
+	},
+	{
+		"id": "data-ownership",
+		"kind": "statement",
+		"text": {
+			"en": "The data captured on your site belongs to you.",
+			"ja": "現場で取得したデータは、お客様の資産です。"
+		},
+		"usedIn": ["src/lib/i18n/translations/top.ts"]
+	},
+	{
+		"id": "ceatec-award",
+		"kind": "statement",
+		"text": {
+			"en": "CEATEC AWARD 2026 Next Generation Award",
+			"ja": "CEATEC AWARD 2026「ネクストジェネレーション賞」受賞"
+		},
+		"usedIn": [
+			"src/lib/i18n/translations/top.ts",
+			"src/lib/i18n/translations/press.ts",
+			"src/lib/components/home/BackedBy.svelte"
+		]
+	},
+	{
+		"id": "program-industrie-4-0",
+		"kind": "statement",
+		"text": { "en": "Industrie 4.0", "ja": "Industrie 4.0" },
+		"usedIn": ["src/lib/components/home/BackedBy.svelte"]
+	},
+	{
+		"id": "program-deep-tech-pioneers",
+		"kind": "statement",
+		"text": { "en": "Deep Tech Pioneers", "ja": "Deep Tech Pioneers" },
+		"usedIn": ["src/lib/components/home/BackedBy.svelte"]
+	},
+	{
+		"id": "program-hec-cdl",
+		"kind": "statement",
+		"text": { "en": "HEC CDL", "ja": "HEC CDL" },
+		"usedIn": ["src/lib/components/home/BackedBy.svelte"]
+	},
+	{
+		"id": "program-station-f",
+		"kind": "statement",
+		"text": { "en": "Station F", "ja": "Station F" },
+		"usedIn": ["src/lib/components/home/BackedBy.svelte"]
+	},
+	{
+		"id": "program-tokyo-5g",
+		"kind": "statement",
+		"text": { "en": "Tokyo5G", "ja": "Tokyo5G" },
+		"usedIn": ["src/lib/components/home/BackedBy.svelte"]
+	},
+	{
+		"id": "founded",
+		"kind": "statement",
+		"text": { "en": "September 2020", "ja": "2020年9月" },
+		"usedIn": ["src/lib/i18n/translations/company.ts", "src/lib/i18n/translations/press.ts"]
+	},
+	{
+		"id": "capital",
+		"kind": "figure",
+		"value": "15,300,000",
+		"unit": "JPY",
+		"text": { "en": "15,300,000 JPY", "ja": "1,530万円" },
+		"usedIn": ["src/lib/i18n/translations/company.ts"]
+	},
+	{
+		"id": "address",
+		"kind": "statement",
+		"text": {
+			"en": "12th floor YANMAR TOKYO, 2-1-1 Yaesu, Chuo-ku, Tokyo 104-0028, Japan",
+			"ja": "〒104-0028 東京都中央区八重洲2丁目1-1 YANMAR TOKYO 12階"
+		},
+		"usedIn": [
+			"src/lib/i18n/translations/company.ts",
+			"src/lib/i18n/translations/privacy-policy.ts",
+			"src/lib/i18n/translations/press.ts",
+			"src/lib/i18n/translations/top.ts"
+		]
+	},
+	{
+		"id": "business-description",
+		"kind": "statement",
+		"text": {
+			"en": "Development and sales of indoor positioning solutions",
+			"ja": "屋内位置測位ソリューションの開発・販売"
+		},
+		"usedIn": ["src/lib/i18n/translations/company.ts", "src/lib/i18n/translations/press.ts"]
+	},
+	{
+		"id": "truck-driver-overtime-cap",
+		"kind": "statement",
+		"text": {
+			"en": "the overtime cap for truck drivers that took effect in April 2024",
+			"ja": "2024年4月に始まったトラックドライバーの時間外労働の上限規制"
+		},
+		"usedIn": ["src/lib/i18n/translations/logistics.ts"]
+	},
+	{
+		"id": "privacy-policy-updated",
+		"kind": "statement",
+		"text": { "en": "Last update: January 26, 2025", "ja": "最終更新日：2025年1月26日" },
+		"usedIn": ["src/lib/i18n/translations/privacy-policy.ts"]
+	}
+]
