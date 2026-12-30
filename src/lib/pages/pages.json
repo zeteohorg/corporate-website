@@ -61,6 +61,19 @@
 		}
 	},
 	{
+		"id": "hospitals",
+		"path": "/industries/hospitals/",
+		"langs": ["ja"],
+		"label": {
+			"en": "Hospitals and care facilities (Japanese)",
+			"ja": "病院・介護施設"
+		},
+		"nav": {
+			"group": "places",
+			"order": 5
+		}
+	},
+	{
 		"id": "blog",
 		"path": "/blog/",
 		"langs": ["en", "ja"],

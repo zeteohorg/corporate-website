@@ -31,7 +31,8 @@ describe('headerNav', () => {
 			`/${lang}/industries/construction/`,
 			`/${lang}/industries/logistics/`,
 			// Japanese only
-			...(lang === 'ja' ? ['/ja/industries/buildings/'] : [])
+			...(lang === 'ja' ? ['/ja/industries/buildings/'] : []),
+			...(lang === 'ja' ? ['/ja/industries/hospitals/'] : [])
 		]);
 	});
 });
