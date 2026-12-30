@@ -111,5 +111,15 @@
 			"group": "legal",
 			"order": 1
 		}
+	},
+	{
+		"id": "thanks",
+		"path": "/thanks/",
+		"langs": ["en", "ja"],
+		"label": {
+			"en": "Thank you",
+			"ja": "送信完了"
+		},
+		"sitemap": false
 	}
 ]
