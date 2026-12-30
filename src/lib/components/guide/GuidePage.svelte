@@ -116,7 +116,7 @@
 
 		<section aria-labelledby="contact" class="mt-14">
 			<h2 id="contact" class="z-h2 mb-6">{t.contact}</h2>
-			<EnquiryForm door="site" idPrefix="guide" />
+			<EnquiryForm door={content.door ?? 'site'} idPrefix="guide" />
 		</section>
 	</div>
 </article>

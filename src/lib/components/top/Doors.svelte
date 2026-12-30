@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { trackClick } from '$lib/analytics';
-	import { TOP_EVENTS, TOP_LINKS } from '$lib/config/top';
+	import { TOP_EVENTS } from '$lib/config/top';
 	import { navGroups } from '$lib/pages/registry';
 	import * as copy from './copy';
 
@@ -43,9 +43,8 @@
 				<h3 class={titleClass}>{t.embed.title}</h3>
 				<p class={bodyClass}>{t.embed.body}</p>
 				<div class="mt-auto pt-4">
-					<!-- The enquiry form reads "door" from the address -->
 					<a
-						href="/{lang}/?door=embed{TOP_LINKS.poc}"
+						href="/{lang}/embed/"
 						class={linkClass}
 						use:trackClick={{ name: TOP_EVENTS.doorClick, props: { door: 'embed' } }}
 					>

@@ -1,4 +1,5 @@
 import type { GuideLink } from './guide';
+import type { Door } from '../enquiry/fields';
 
 /** Text, or ids of facts.json for product statements and figures. */
 export type GuideCell = string | { facts: string[] };
@@ -36,4 +37,6 @@ export type GuideContent = {
 	related: string[];
 	/** Blog posts to list after them: pages.json holds no posts */
 	posts?: GuideLink[];
+	/** Door sent with the enquiry form; 'site' when missing */
+	door?: Door;
 };

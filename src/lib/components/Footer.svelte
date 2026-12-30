@@ -16,6 +16,7 @@
 	const titles: Record<NavGroup['group'], string> = $derived({
 		places: common.nav.industries.title,
 		products: t.product,
+		embed: lang === 'ja' ? '開発・販売企業の方へ' : 'For makers',
 		resources: t.resources,
 		company: t.company,
 		legal: t.legal

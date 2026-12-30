@@ -50,12 +50,12 @@ for (const lang of LANGUAGES) {
 			posts = await interceptPosts(page, baseURL!);
 		});
 
-		async function expectSent(page: Page, door: string) {
+		async function expectSent(page: Page, door: string, from = home) {
 			await expect(page).toHaveURL(new RegExp(`/${lang}/thanks/$`));
 			expect(posts.map(({ path }) => path)).toEqual([home]);
 			const [{ body }] = posts;
 			expect(body.getAll('form-name')).toEqual(['contact-form']);
-			expect(body.getAll('sf_page')).toEqual([home]);
+			expect(body.getAll('sf_page')).toEqual([from]);
 			expect(body.getAll('sf_door')).toEqual([door]);
 		}
 
@@ -79,12 +79,13 @@ for (const lang of LANGUAGES) {
 			await expectSent(page, 'embed');
 		});
 
-		test('the embedding link leads to the form with its door selected', async ({ page }) => {
+		test('the embedding card leads to its page, whose form sends its door', async ({ page }) => {
 			await open(page, home);
-			await page.locator(`a[href="${home}?door=embed#poc"]`).click();
-			await expect(page.locator('#poc')).toBeInViewport();
+			const card = page.locator('[aria-labelledby=doors-heading]');
+			await card.locator(`a[href="${home}embed/"]`).click();
+			await expect(page).toHaveURL(new RegExp(`${home}embed/$`));
 			await fillAndSubmit(page);
-			await expectSent(page, 'embed');
+			await expectSent(page, 'embed', `${home}embed/`);
 		});
 	});
 }

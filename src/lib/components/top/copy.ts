@@ -9,7 +9,7 @@ export const en = {
 	embed: {
 		title: 'Build it into your product',
 		body: 'For makers, integrators and resellers who want indoor positioning in the product or service they sell.',
-		link: 'Contact us about building it in →'
+		link: 'See how to build it in →'
 	}
 };
 
@@ -23,6 +23,6 @@ export const ja: typeof en = {
 	embed: {
 		title: '製品に組み込む',
 		body: '自社の製品やサービスに屋内の位置測位を組み込みたい、メーカー・システムインテグレーター・販売会社の方へ。',
-		link: '組み込みについて問い合わせる →'
+		link: '組み込みについて詳しく見る →'
 	}
 };
