@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/stores';
 	import JsonLd from '$lib/components/JsonLd.svelte';
+	import { translations } from '$lib/i18n/translations';
 	import { SITE_ORIGIN } from '$lib/origin';
 
 	let { children } = $props();
@@ -13,6 +14,8 @@
 	);
 
 	const pathWithoutLangPrefix = $derived($page.url.pathname.replace(/^\/(en|ja)/, ''));
+
+	const lang = $derived($page.params.lang === 'ja' ? 'ja' : 'en');
 
 	const organizationSchema = $derived({
 		'@context': 'https://schema.org',
@@ -32,6 +35,14 @@
 		<link rel="alternate" hreflang="ja" href={`${SITE_ORIGIN}/ja${pathWithoutLangPrefix}`} />
 		<link rel="alternate" hreflang="x-default" href={`${SITE_ORIGIN}/en${pathWithoutLangPrefix}`} />
 	{/if}
+	{#each ['news', 'blog'] as const as section (section)}
+		<link
+			rel="alternate"
+			type="application/rss+xml"
+			title={`${translations[lang][section].title} | Zeteoh`}
+			href={`${SITE_ORIGIN}/${lang}/${section}/rss.xml`}
+		/>
+	{/each}
 </svelte:head>
 
 {@render children?.()}
