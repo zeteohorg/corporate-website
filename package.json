@@ -13,6 +13,7 @@
 		"check:copy": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/check-copy.ts",
 		"check:pack": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/build-pack-pdf.mjs --check",
 		"check:site": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/site-check.mjs",
+		"subtitles": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/subtitles.mjs",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"test:integration": "playwright test",
