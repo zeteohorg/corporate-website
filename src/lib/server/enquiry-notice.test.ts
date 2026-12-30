@@ -10,8 +10,12 @@ import {
 } from '../components/enquiry/fields';
 import { translations } from '../i18n/translations';
 import { pageByPath, prerenderEntries } from '../pages/registry';
-import { buildNotice } from './enquiry-notice';
+import { loadShows } from '../shows';
+import { buildNotice, SHOW_SLUGS } from './enquiry-notice';
 
+const SHOW_PATHS = FORM_LANGUAGES.flatMap((lang) =>
+	loadShows(lang).map(({ slug }) => `/${lang}/shows/${slug}/`)
+);
 const PERSONAL = {
 	name: 'Hanako Example',
 	email: 'hanako@example.com',
@@ -99,7 +103,14 @@ describe('buildNotice', () => {
 		'/ja/news/0901-23-4567/',
 		'/ja/news/0312-34-56/',
 		'/ja/news/2026-06-09-hanako/',
-		'/ja/news/2026-06-09-09012345678/'
+		'/ja/news/2026-06-09-09012345678/',
+		'/ja/shows/hanako/',
+		'/ja/shows/hanako-2026/',
+		'/ja/shows/090-1234-5678/',
+		'/ja/shows/ceatec-2026-hanako/',
+		'/ja/shows/ceatec-2026/hanako/',
+		'/ja/guides/hanako/',
+		'/ja/industries/hanako/'
 	];
 
 	it.each(Object.entries(FIELDS))('never shows an unknown value of %s', (field, line) => {
@@ -119,7 +130,11 @@ describe('buildNotice', () => {
 		['inquiry-type', 'Inquiry type', INQUIRY_TYPES],
 		['lang', 'Language', FORM_LANGUAGES],
 		['sf_door', 'Door', DOORS.filter(Boolean)],
-		['sf_page', 'Page', [...prerenderEntries(), '/ja/news/2026-06-09/', '/en/blog/2026-06-09-2/']],
+		[
+			'sf_page',
+			'Page',
+			[...prerenderEntries(), ...SHOW_PATHS, '/ja/news/2026-06-09/', '/en/blog/2026-06-09-2/']
+		],
 		['hear-about-us', 'Heard about us', SOURCES]
 	])('shows every real value of %s', (field, label, values) => {
 		for (const value of values) {
@@ -149,6 +164,11 @@ describe('buildNotice', () => {
 });
 
 describe('allowed values', () => {
+	it('include every published show and no other', () => {
+		const published = FORM_LANGUAGES.flatMap((lang) => loadShows(lang).map(({ slug }) => slug));
+		expect([...SHOW_SLUGS].sort()).toEqual([...new Set(published)].sort());
+	});
+
 	/** Names in the braces of a line of the form's script: `const online = $derived({ a, 'b-c': d })` */
 	const namesIn = (line: RegExp) =>
 		(formSource.match(line)?.[1] ?? '')

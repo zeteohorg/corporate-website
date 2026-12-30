@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { findFigures, tsText } from '../../../lib/facts/copy-check';
-import { fact } from '../../../lib/facts/registry';
+import { fact, factText } from '../../../lib/facts/registry';
 import { alternatesFor, prerenderEntries } from '../../../lib/pages/registry';
+import { ja as top } from '../../../lib/i18n/translations/top';
 import { load } from './+page';
 import { ja, type Cell } from './copy';
 import source from './copy.ts?raw';
+import newsPost from '../../../content/news/ja/2026-02-17.mdx?raw';
 
 const rows: Array<{ label: string; cell: Cell }> = [
 	...ja.specs.rows,
@@ -35,6 +37,21 @@ describe('approval pack', () => {
 
 	it('takes every specification from the registry', () => {
 		expect(ja.specs.rows.filter(({ cell }) => !('facts' in cell))).toEqual([]);
+	});
+
+	it('takes what the product can do from the registry, as worded on the home page', () => {
+		const listed = ja.overview.benefits.map(({ label, fact: id }) => ({
+			title: label,
+			body: factText(id, 'ja')
+		}));
+		expect(listed).toEqual(top.benefits.items);
+	});
+
+	it('states only what a published post says about extracting data', () => {
+		const row = ja.data.site.find(({ label }) => label === 'データの抽出');
+		expect(newsPost).toContain('\npublished: true\n');
+		expect(newsPost).toContain(row && 'text' in row.cell ? row.cell.text : 'no such row');
+		expect(source).not.toMatch(/CSV/i);
 	});
 
 	it('has no figure typed by hand', () => {

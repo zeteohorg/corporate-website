@@ -2,17 +2,32 @@ import { describe, expect, it } from 'vitest';
 import { checkSite, formatReport, parsePage, type Answer, type Get } from './site-check';
 
 const ORIGIN = 'https://site.example';
-const PATHS = ['/', '/news/', '/blog/', '/news/a/'];
+const SHOW = '/shows/a/'; // linked from the show list only
+const GUIDE = '/guides/a/'; // linked from the footer of the home page only
+const PLACE = '/industries/a/'; // linked from the closed mobile menu of the home page only
+const LINKED = ['/', '/news/', '/blog/', '/shows/', '/news/a/'];
+const PATHS = [...LINKED, SHOW, GUIDE, PLACE];
 const POST = '/en/news/a/';
 
 const alternates = (path: string, tag: string) =>
 	['en', 'ja']
 		.map((l) => `<${tag} rel="alternate" hreflang="${l}" href="${ORIGIN}/${l}${path}" />`)
 		.join('');
+const anchors = (lang: string, paths: string[]) =>
+	paths.map((p) => `<a class="x > y" href="/${lang}${p}">x</a>`).join('');
+const body = (lang: string, path: string) => {
+	const menu = path === '/' ? anchors(lang, [PLACE]) : '';
+	const footer = path === '/' ? anchors(lang, [GUIDE]) : '';
+	return (
+		`<header><dialog><nav>${menu}</nav></dialog></header>` +
+		`<main>${anchors(lang, path === '/shows/' ? [...LINKED, SHOW] : LINKED)}</main>` +
+		`<footer>${footer}</footer>`
+	);
+};
 const html = (lang: string, path: string) =>
 	`<!doctype html><html lang="${lang}"><head>` +
 	`<link rel="canonical" href="${ORIGIN}/${lang}${path}" />${alternates(path, 'link')}</head>` +
-	`<body>${PATHS.map((p) => `<a class="x > y" href="/${lang}${p}">x</a>`).join('')}</body></html>`;
+	`<body>${body(lang, path)}</body></html>`;
 
 const answer = (body: string, headers = {}, status = 200): Answer => ({ status, headers, body });
 const redirect = (location: string) => answer('', { location }, 302);
@@ -85,11 +100,21 @@ describe('checkSite', () => {
 	it('reports a page without a link in its language; one link is enough', async () => {
 		const unlink = replace(`href="${POST}"`, 'href="/ja/news/a/"');
 		const noSlash = replace(`href="${POST}"`, 'href="/en/news/a"');
-		const others = { '/en/': unlink, '/en/blog/': unlink };
+		const others = { '/en/': unlink, '/en/blog/': unlink, '/en/shows/': unlink };
 		expect(await problems({ ...others, '/en/news/': unlink })).toEqual([
-			`${POST} is not linked from the /en/ home, news or blog page`
+			`${POST} is not linked from the /en/ home, news, blog or shows page`
 		]);
 		expect(await problems({ ...others, '/en/news/': noSlash })).toEqual([]);
+	});
+
+	it.each([
+		['show page', '/en/shows/', SHOW],
+		['page in the footer', '/en/', GUIDE],
+		['page in the mobile menu', '/en/', PLACE]
+	])('reports a %s once %s no longer links to it', async (_, source, path) => {
+		expect(await problems({ [source]: replace(`href="/en${path}"`, '') })).toEqual([
+			`/en${path} is not linked from the /en/ home, news, blog or shows page`
+		]);
 	});
 
 	it('does not call every page unlinked when a list page is down', async () => {
@@ -111,7 +136,7 @@ describe('checkSite', () => {
 		const get: Get = (url) => site()(requests[requests.push(url) - 1]);
 		const origin = 'http://localhost:4317';
 		const result = await checkSite({ origin, publicOrigin: ORIGIN, checkRoot: false, get });
-		expect(result).toEqual({ pages: 8, problems: [], rootChecked: false });
+		expect(result).toEqual({ pages: 2 * PATHS.length, problems: [], rootChecked: false });
 		expect(requests.every((url) => url.startsWith(origin) && url !== `${origin}/`)).toBe(true);
 	});
 

@@ -128,11 +128,14 @@ function checkPage(url: string, sitemap: Sitemap, pages: Map<string, PageFacts>)
 	return messages;
 }
 
-/** Reports pages that neither the home page nor a list page of their language links to. */
+/**
+ * Reports pages that neither the home page nor a list page of their language links to.
+ * Every link in the HTML counts, also in the footer and in a closed menu.
+ */
 function checkLinks(pages: Map<string, PageFacts>, origin: string) {
 	return LANGUAGES.flatMap((lang): Problem[] => {
-		const sources = ['', 'news/', 'blog/'].map((path) => `${origin}/${lang}/${path}`);
-		// Without one of them, every post would be reported as unlinked, which hides the cause
+		const sources = ['', 'news/', 'blog/', 'shows/'].map((path) => `${origin}/${lang}/${path}`);
+		// Without one of them, every post or show would be reported as unlinked, which hides the cause
 		const missing = sources.filter((source) => !pages.has(source));
 		const skipped = `was not read, so links to /${lang}/ pages are not checked`;
 		if (missing.length > 0) return missing.map((url) => ({ url, message: skipped }));
@@ -142,7 +145,10 @@ function checkLinks(pages: Map<string, PageFacts>, origin: string) {
 			.filter(
 				(url) => languageOf(url) === lang && !linked.has(url) && !linked.has(url.slice(0, -1))
 			)
-			.map((url) => ({ url, message: `is not linked from the /${lang}/ home, news or blog page` }));
+			.map((url) => ({
+				url,
+				message: `is not linked from the /${lang}/ home, news, blog or shows page`
+			}));
 	});
 }
 

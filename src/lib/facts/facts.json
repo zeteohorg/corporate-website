@@ -231,6 +231,33 @@
 		"usedIn": ["src/lib/i18n/translations/top.ts"]
 	},
 	{
+		"id": "benefit-skills-transfer",
+		"kind": "statement",
+		"text": {
+			"en": "Compare how veterans and newcomers differ, in both their routes and their hands-on work",
+			"ja": "ベテランと若手で、動線と手元の作業がどう違うかを比較できる"
+		},
+		"usedIn": ["src/lib/i18n/translations/top.ts"]
+	},
+	{
+		"id": "benefit-procedure-gaps",
+		"kind": "statement",
+		"text": {
+			"en": "See where real work departs from the written procedure",
+			"ja": "書かれた手順と実際の作業の違いが見える"
+		},
+		"usedIn": ["src/lib/i18n/translations/top.ts"]
+	},
+	{
+		"id": "benefit-safety",
+		"kind": "statement",
+		"text": {
+			"en": "A record of who was where, doing what, that also helps locate people in an emergency",
+			"ja": "誰がどこで何をしていたかが記録に残り、万一の際の所在把握にもつながる"
+		},
+		"usedIn": ["src/lib/i18n/translations/top.ts"]
+	},
+	{
 		"id": "ceatec-award",
 		"kind": "statement",
 		"text": {

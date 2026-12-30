@@ -35,7 +35,11 @@ export const ja = {
 		answer:
 			'GPSの届かない屋内で、作業員の位置と動線をデータとして記録できます。「TRAILS」はスマホのみで位置を測り、設備の設置は不要です。装着型カメラ「Astra」は、手元の作業映像を位置情報と同期して記録します。',
 		listTitle: '記録したデータの活用例',
-		benefits: top.benefits.items
+		benefits: [
+			{ label: '技能伝承', fact: 'benefit-skills-transfer' },
+			{ label: '手順書との差分', fact: 'benefit-procedure-gaps' },
+			{ label: '安全管理', fact: 'benefit-safety' }
+		]
 	},
 	specs: {
 		title: '仕様',
@@ -74,7 +78,11 @@ export const ja = {
 			text('TRAILSが記録するもの', '作業員の位置と動線'),
 			text('Astraが記録するもの', '手元の作業映像（位置情報と同期）'),
 			facts('データの帰属', 'data-ownership'),
-			text('データの出力', '役割、エリア、時間帯ごとに抽出し、座標データをCSVで出力できます。'),
+			// Wording of the news post of 2026-02-17
+			text(
+				'データの抽出',
+				'役割、エリア、時間帯ごとにデータを抽出し、現場の停滞箇所を客観的に特定します。'
+			),
 			text('保存場所', ON_REQUEST),
 			text('保存期間・削除', ON_REQUEST),
 			text('アクセス権限の管理', ON_REQUEST)

@@ -30,6 +30,10 @@ function known(value: unknown, allowed: readonly string[]): string | undefined {
 // number could be a name or a phone number.
 const POST_PATH = /^\/(blog|news)\/20\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])(-\d{1,2})?\/$/;
 
+// Shows are named freely, so only the names of the existing ones are accepted. The function cannot
+// read `src/content/shows/`: a test compares the two and fails when a show is missing here.
+export const SHOW_SLUGS = ['ceatec-2026', 'tokyo-international-industry-exhibition-2026'];
+
 /** Path of one of the site's pages, without the query and fragment. */
 function pagePath(value: unknown): string | undefined {
 	if (value === undefined || value === null || value === '') return undefined;
@@ -40,7 +44,10 @@ function pagePath(value: unknown): string | undefined {
 	const path = pathname.slice(lang.length + 1);
 	// Same rule as pageByPath: the trailing slash is optional
 	const withSlash = path.endsWith('/') ? path : `${path}/`;
-	const isKnown = pages.some((page) => page.path === withSlash) || POST_PATH.test(path);
+	const isKnown =
+		pages.some((page) => page.path === withSlash) ||
+		SHOW_SLUGS.some((slug) => withSlash === `/shows/${slug}/`) ||
+		POST_PATH.test(path);
 	return isKnown ? pathname : OTHER_PAGE;
 }
 

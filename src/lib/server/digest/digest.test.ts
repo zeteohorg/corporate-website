@@ -102,6 +102,19 @@ Suggestions (pick at most two):
 	expect(JSON.parse(decode(claims))).toMatchObject({ iss: 'secret', iat: 1767571200 });
 });
 
+it('lists dated posts, but no query with a phone number', async () => {
+	search.page = [row('https://example.com/ja/news/2026-06-09/', 0, 50, 14)];
+	search.query = [row('acme 090-1234-5678', 5, 9, 1), row('call 090-1234-5678', 5, 9, 1)];
+	await run();
+	const post = 'example.com/ja/news/2026-06-09/';
+	expect(notices[0]).toContain(`\nTop pages: ${post} (0 clicks, 50 shown)\n`);
+	expect(notices[0]).toContain(`worse than 10: ${post} (14.0, 50 shown)\n`);
+	expect(notices[0]).toContain(`never clicked: ${post} (0 clicks, 50 shown)\n`);
+	expect(notices[0]).toContain(`\n1. Improve the content of ${post} `);
+	expect(notices[0]).toContain('\nTop queries without brand terms: none\n');
+	expect(notices[0]).not.toContain('1234');
+});
+
 it('stays within 25 lines, whatever the values hold', async () => {
 	search.page = Array(99).fill(row('long\n'.repeat(50), 0, 50, 5));
 	await run({ BING_WEBMASTER_API_KEY: 'secret' });

@@ -37,5 +37,10 @@ function failRequest(error: unknown): never {
 	throw new SourceError(`request failed, ${error instanceof Error ? error.name : 'unknown'}`);
 }
 
+// Posts are named after their date, which has as many digits as a phone number. A date that
+// continues another number is not removed: it can be part of a phone number.
+const DATE = /(?<!\d[\s-]?)20\d{2}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])(?!\d)/g;
+
 /** Someone can type an e-mail address or a phone number into a search box or a link. */
-export const looksPersonal = (text: string) => /@|%40|\d(?:[\s-]?\d){7,}/i.test(text);
+export const looksPersonal = (text: string) =>
+	/@|%40|\d(?:[\s-]?\d){7,}/i.test(text.replace(DATE, ''));
