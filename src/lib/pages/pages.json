@@ -48,6 +48,19 @@
 		}
 	},
 	{
+		"id": "buildings",
+		"path": "/industries/buildings/",
+		"langs": ["ja"],
+		"label": {
+			"en": "Buildings (Japanese)",
+			"ja": "ビル・施設管理"
+		},
+		"nav": {
+			"group": "places",
+			"order": 4
+		}
+	},
+	{
 		"id": "blog",
 		"path": "/blog/",
 		"langs": ["en", "ja"],
