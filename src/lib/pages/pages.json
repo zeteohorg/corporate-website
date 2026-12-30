@@ -186,5 +186,31 @@
 			"group": "resources",
 			"order": 7
 		}
+	},
+	{
+		"id": "positioning-without-gps",
+		"path": "/guides/positioning-without-gps/",
+		"langs": ["ja"],
+		"label": {
+			"en": "Positioning without GPS (Japanese)",
+			"ja": "GPSが届かない場所の測位"
+		},
+		"nav": {
+			"group": "resources",
+			"order": 8
+		}
+	},
+	{
+		"id": "what-to-prepare",
+		"path": "/guides/what-to-prepare/",
+		"langs": ["ja"],
+		"label": {
+			"en": "What to prepare (Japanese)",
+			"ja": "導入前の準備"
+		},
+		"nav": {
+			"group": "resources",
+			"order": 9
+		}
 	}
 ]
