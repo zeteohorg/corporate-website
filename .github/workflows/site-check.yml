@@ -1,0 +1,61 @@
+name: Site check
+
+on:
+  schedule:
+    # Every Monday at 00:17 UTC (09:17 in Japan)
+    - cron: '17 0 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+# Two runs at once could each open an issue
+concurrency:
+  group: site-check
+
+jobs:
+  check:
+    name: Check the live site
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      # The script uses Node alone, so nothing is installed
+      - name: Check the site
+        id: check
+        run: |
+          status=0
+          npm run --silent check:site -- --origin https://zeteoh.com > report.md || status=$?
+          if [ ! -s report.md ]; then
+            echo 'The check stopped before it could write a report. See the log of the run.' > report.md
+          fi
+          printf '\n[Run](%s)\n' "$RUN_URL" >> report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+      - name: Open, update or close the issue
+        if: ${{ !cancelled() && steps.check.outcome != 'skipped' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OUTCOME: ${{ steps.check.outcome }}
+        run: |
+          # Only issues opened by this workflow: anyone can open one with the same title
+          number=$(gh issue list --state open --app github-actions --limit 100 --json number,title \
+            --jq 'map(select(.title == "Site check failed")) | .[0].number // empty')
+          if [ "$OUTCOME" = failure ]; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file report.md
+            else
+              gh issue create --title 'Site check failed' --body-file report.md
+            fi
+          elif [ "$OUTCOME" = success ] && [ -n "$number" ]; then
+            gh issue close "$number" --comment "The site check passes again: $RUN_URL"
+          fi
