@@ -23,6 +23,24 @@ describe('itemRows', () => {
 	});
 });
 
+it.each([
+	[
+		'en',
+		'“Ask us” means that we have not published an answer for use inside another company’s product, even where we publish one for use on a site. It does not mean that the item is available.'
+	],
+	[
+		'ja',
+		'「お問い合わせください」は、他社の製品に組み込む場合の回答を、当社がまだ公開していない項目です。現場で使う場合の情報を公開している項目も含まれます。提供をお約束するものではありません。'
+	]
+] as const)('limits "%s: ask us" to use inside another product', (lang, explanation) => {
+	const needs = copy[lang].sections.find(({ id }) => id === 'needs');
+	expect(needs?.paragraphs?.[1]).toBe(explanation);
+	expect(explanation).toContain(statusLabels[lang].ask);
+	for (const id of ['processing', 'devices']) {
+		expect(items.find((item) => item.id === id)?.status).toBe('ask');
+	}
+});
+
 describe.each(['en', 'ja'] as const)('embed page (%s)', (lang) => {
 	const content = copy[lang];
 
