@@ -33,7 +33,8 @@ describe('headerNav', () => {
 			// Japanese only
 			...(lang === 'ja' ? ['/ja/industries/buildings/'] : []),
 			...(lang === 'ja' ? ['/ja/industries/hospitals/'] : []),
-			...(lang === 'ja' ? ['/ja/industries/plants/'] : [])
+			...(lang === 'ja' ? ['/ja/industries/plants/'] : []),
+			...(lang === 'ja' ? ['/ja/industries/tunnels/'] : [])
 		]);
 	});
 });
