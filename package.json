@@ -10,6 +10,7 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"check:copy": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/check-copy.ts",
+		"check:site": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/site-check.mjs",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"test:integration": "playwright test",
