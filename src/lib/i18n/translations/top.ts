@@ -152,13 +152,13 @@ export type TopTranslation = {
 };
 
 export const ja: TopTranslation = {
-	// Draft based on the hero copy; replace with the copy doc's「メタ情報」table (未確定事項 #6)
+	// Category term first, in the words buyers search with; built from statements on this page.
+	// Wording pending native review (未確定事項 #6)
 	meta: {
-		title: 'TRAILS・Astra 空間AI｜GPSの届かない現場の動きをデータにする｜zeteoh',
+		title: '屋内位置測位｜工事不要｜TRAILS・Astra｜zeteoh',
 		description:
-			'空間AI「TRAILS」で作業員の動線を、空間AIカメラ「Astra」で手元の作業を、位置と同期して記録。設備の設置は不要です。AstraのPoCパートナーを募集しています。',
-		ogTitle:
-			'CEATEC AWARD 2026「ネクストジェネレーション賞」受賞｜空間AIカメラ「Astra」初公開｜zeteoh',
+			'屋内位置測位の「TRAILS」は設備の設置が不要で、スマホのみでGPSの届かない現場の動線を記録します。PoC受付中の装着型カメラ「Astra」を組み合わせると、位置情報と手元の作業映像を同期して残せます。',
+		ogTitle: '屋内位置測位｜工事不要｜TRAILS・Astra｜zeteoh',
 		ogImage: '/og/og-astra-ceatec-ja.jpg'
 	},
 	announcement: {
@@ -392,13 +392,12 @@ export const ja: TopTranslation = {
 };
 
 export const en: TopTranslation = {
-	// From docs/spec.md「メタ情報」(pending confirmation, 未確定事項 #5)
+	// Same approach as the Japanese meta above (pending confirmation, 未確定事項 #5)
 	meta: {
-		title: 'TRAILS and Astra spatial AI | Turning movement in GPS-denied sites into data | zeteoh',
+		title: 'Indoor positioning, no install | TRAILS and Astra | zeteoh',
 		description:
-			'TRAILS records where workers move, and the Astra wearable spatial AI camera records what their hands do, synced to location. No infrastructure to install. Now recruiting Astra PoC partners.',
-		ogTitle:
-			'CEATEC AWARD 2026 Next Generation Award | Introducing the Astra spatial AI camera | zeteoh',
+			'Indoor positioning with just a smartphone, no infrastructure to install. TRAILS turns on-site movement into data; Astra (PoC open) adds synced video.',
+		ogTitle: 'Indoor positioning, no install | TRAILS and Astra | zeteoh',
 		ogImage: '/og/og-astra-ceatec-en.jpg'
 	},
 	announcement: {
