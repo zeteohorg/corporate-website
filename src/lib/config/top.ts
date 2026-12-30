@@ -36,6 +36,8 @@ export function isAnnouncementVisible(now: Date = new Date()): boolean {
 export const TOP_EVENTS = {
 	/** props.location: announcement | header | hero | astra | menu | sticky */
 	ctaClick: 'CTA: Apply PoC',
+	/** props.door: site | embed */
+	doorClick: 'Door: Click',
 	/** props.tab: trails | astra */
 	productTab: 'Product Tab: Switch',
 	/** props.to: ja | en */

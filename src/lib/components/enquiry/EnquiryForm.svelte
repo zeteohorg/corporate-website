@@ -1,11 +1,12 @@
 <script lang="ts">
 	import { tick, type Snippet } from 'svelte';
+	import { browser } from '$app/environment';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { translations } from '$lib/i18n/translations';
 	import { trackEvent } from '$lib/analytics';
 	import { cn } from '$lib/utils';
-	import { buildBody, validate, type Door, type FieldErrors } from './fields';
+	import { buildBody, parseDoor, validate, type Door, type FieldErrors } from './fields';
 
 	type Props = { door?: Door; idPrefix?: string; heading?: Snippet };
 	let { door = '', idPrefix = 'enquiry', heading }: Props = $props();
@@ -27,6 +28,8 @@
 	const pinned = $derived({ '': placeholder, 'ceatec-2026': f.sourceCeatec });
 	const online = $derived({ search, 'social-media': socialMedia, 'ai-assistant': aiAssistant });
 	const sources = $derived({ ...pinned, ...online, ...others });
+	// The query is not available while prerendering. The address wins over the prop.
+	const selectedDoor = $derived((browser && parseDoor(page.url.searchParams)) || door);
 	let errors = $state<FieldErrors>({});
 	let status = $state<'idle' | 'sending' | 'failed'>('idle');
 
@@ -46,7 +49,7 @@
 		const response = await fetch(`/${lang}/`, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-			body: buildBody(data, page.url.pathname, door)
+			body: buildBody(data, page.url.pathname, selectedDoor)
 		}).catch(() => null);
 		if (!response?.ok) {
 			status = 'failed';
@@ -55,7 +58,7 @@
 		// Only categorical values go to analytics, never what people typed
 		const inquiry_type = String(data.get('inquiry-type') ?? '');
 		const hear_about_us = String(data.get('hear-about-us') ?? '');
-		trackEvent('Contact Form: Submit', { inquiry_type, hear_about_us, lang, door });
+		trackEvent('Contact Form: Submit', { inquiry_type, hear_about_us, lang, door: selectedDoor });
 		await goto(`/${lang}/thanks/`);
 	}
 
@@ -94,7 +97,7 @@
 	<input type="hidden" name="form-name" value="contact-form" />
 	<input type="hidden" name="lang" value={lang} />
 	<input type="hidden" name="sf_page" value={page.url.pathname} />
-	<input type="hidden" name="sf_door" value={door} />
+	<input type="hidden" name="sf_door" value={selectedDoor} />
 	<!-- Always empty for visitors; the monthly self-test posts "1" -->
 	<input type="hidden" name="sf_test" value="" />
 	<label class="hidden"
