@@ -25,11 +25,13 @@ describe('headerNav', () => {
 		expect(headerNav([])).toEqual({ places: [], links: [] });
 	});
 
-	it.each(['en', 'ja'] as const)('finds the three industry pages in the registry (%s)', (lang) => {
+	it.each(['en', 'ja'] as const)('finds the industry pages in the registry (%s)', (lang) => {
 		expect(headerNav(navGroups(lang)).places.map(({ href }) => href)).toEqual([
 			`/${lang}/industries/factory/`,
 			`/${lang}/industries/construction/`,
-			`/${lang}/industries/logistics/`
+			`/${lang}/industries/logistics/`,
+			// Japanese only
+			...(lang === 'ja' ? ['/ja/industries/buildings/'] : [])
 		]);
 	});
 });
