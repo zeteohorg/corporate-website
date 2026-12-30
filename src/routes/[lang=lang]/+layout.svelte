@@ -3,12 +3,13 @@
 	import JsonLd from '$lib/components/JsonLd.svelte';
 	import { translations } from '$lib/i18n/translations';
 	import { SITE_ORIGIN } from '$lib/origin';
+	import { alternatesFor } from '$lib/pages/registry';
 
 	let { children } = $props();
 
 	// Per-slug content routes (blog/news posts) aren't guaranteed to exist in
 	// both languages, so they compute their own conditional hreflang tags in
-	// their own +page.svelte instead of the unconditional ones emitted here.
+	// their own +page.svelte instead of the registry-based ones emitted here.
 	const isPerSlugContentRoute = $derived(
 		$page.route.id?.includes('/blog/[slug]') || $page.route.id?.includes('/news/[slug]')
 	);
@@ -31,9 +32,9 @@
 <svelte:head>
 	<JsonLd schema={organizationSchema} />
 	{#if !isPerSlugContentRoute}
-		<link rel="alternate" hreflang="en" href={`${SITE_ORIGIN}/en${pathWithoutLangPrefix}`} />
-		<link rel="alternate" hreflang="ja" href={`${SITE_ORIGIN}/ja${pathWithoutLangPrefix}`} />
-		<link rel="alternate" hreflang="x-default" href={`${SITE_ORIGIN}/en${pathWithoutLangPrefix}`} />
+		{#each alternatesFor(pathWithoutLangPrefix) as { hreflang, path } (hreflang)}
+			<link rel="alternate" {hreflang} href={`${SITE_ORIGIN}${path}`} />
+		{/each}
 	{/if}
 	{#each ['news', 'blog'] as const as section (section)}
 		<link
