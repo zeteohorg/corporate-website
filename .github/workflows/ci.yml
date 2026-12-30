@@ -47,6 +47,8 @@ jobs:
       - run: pnpm run build
       - name: Unit tests
         run: pnpm exec vitest run
+      - name: Copy check (wording and figures)
+        run: pnpm run check:copy
       - name: Install Chromium
         run: pnpm exec playwright install --with-deps --only-shell chromium
       - name: Browser tests
