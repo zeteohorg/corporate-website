@@ -7,6 +7,13 @@ const sourceFiles = new Set(
 	Object.keys(import.meta.glob('/src/**/*.{ts,svelte}')).map((path) => path.slice(1))
 );
 
+/** Loads the text of a source file, not the module */
+const loadSource = import.meta.glob<string>('/src/**/*.{ts,svelte}', {
+	query: '?raw',
+	import: 'default'
+});
+const sourcesOf = (paths: string[]) => Promise.all(paths.map((path) => loadSource[`/${path}`]()));
+
 const statement = {
 	id: 'sample-fact',
 	kind: 'statement',
@@ -22,7 +29,8 @@ const normalize = (text: string) =>
 		.replace(/(\d),(?=\d{3})/g, '$1')
 		.replace(/(\d+)万/g, (_, n: string) => `${n}0000`);
 
-const numbersIn = (text: string) => normalize(text).match(/\d+(\.\d+)?(-\d+(\.\d+)?)?/g) ?? [];
+const numbersIn = (text: string): string[] =>
+	normalize(text).match(/\d+(\.\d+)?(-\d+(\.\d+)?)?/g) ?? [];
 
 describe('schema', () => {
 	it('accepts a statement, a figure and the optional fields', () => {
@@ -66,6 +74,26 @@ describe('facts.json', () => {
 			const figure = entry as Extract<ReturnType<typeof fact>, { kind: 'figure' }>;
 			expect(numbersIn(figure.text.en)).toContain(normalize(figure.value));
 			expect(numbersIn(figure.text.ja)).toContain(normalize(figure.value));
+		}
+	);
+
+	it.each(allFacts().flatMap((entry) => (entry.kind === 'figure' ? [[entry.id, entry]] : [])))(
+		'%s: value appears in every usedIn file',
+		async (_, entry) => {
+			const { usedIn, value } = entry as Extract<ReturnType<typeof fact>, { kind: 'figure' }>;
+			const sources = await sourcesOf(usedIn);
+			const without = usedIn.filter((_, i) => !numbersIn(sources[i]).includes(normalize(value)));
+			expect(without).toEqual([]);
+		}
+	);
+
+	// Figures too: a short value such as "3" can appear in a file for another reason
+	it.each(allFacts().map((entry) => [entry.id, entry] as const))(
+		'%s: a usedIn file contains the exact text',
+		async (_, { text, usedIn }) => {
+			const sources = await sourcesOf(usedIn);
+			const found = sources.some((source) => source.includes(text.en) || source.includes(text.ja));
+			expect(found).toBe(true);
 		}
 	);
 });
