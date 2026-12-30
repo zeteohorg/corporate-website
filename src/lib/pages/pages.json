@@ -201,6 +201,15 @@
 		}
 	},
 	{
+		"id": "guides",
+		"path": "/guides/",
+		"langs": ["ja"],
+		"label": {
+			"en": "Guides (Japanese)",
+			"ja": "ガイド"
+		}
+	},
+	{
 		"id": "beacon-upkeep",
 		"path": "/guides/beacon-upkeep/",
 		"langs": ["ja"],
@@ -209,8 +218,8 @@
 			"ja": "ビーコンの設置と保守"
 		},
 		"nav": {
-			"group": "resources",
-			"order": 5
+			"group": "guides",
+			"order": 1
 		}
 	},
 	{
@@ -222,8 +231,8 @@
 			"ja": "ビーコン実証後の見直し"
 		},
 		"nav": {
-			"group": "resources",
-			"order": 6
+			"group": "guides",
+			"order": 2
 		}
 	},
 	{
@@ -248,8 +257,8 @@
 			"ja": "GPSが届かない場所の測位"
 		},
 		"nav": {
-			"group": "resources",
-			"order": 8
+			"group": "guides",
+			"order": 3
 		}
 	},
 	{
@@ -261,8 +270,8 @@
 			"ja": "導入前の準備"
 		},
 		"nav": {
-			"group": "resources",
-			"order": 9
+			"group": "guides",
+			"order": 4
 		}
 	},
 	{

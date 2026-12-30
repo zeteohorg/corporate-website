@@ -11,7 +11,15 @@ import pagesJson from './pages.json';
 const LANGUAGES = ['en', 'ja'] as const satisfies readonly Language[];
 
 /** Menu groups, in display order. */
-const NAV_GROUPS = ['places', 'products', 'embed', 'resources', 'company', 'legal'] as const;
+const NAV_GROUPS = [
+	'places',
+	'guides',
+	'products',
+	'embed',
+	'resources',
+	'company',
+	'legal'
+] as const;
 
 const isUnique = (values: readonly string[]) => new Set(values).size === values.length;
 

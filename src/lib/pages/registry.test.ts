@@ -57,6 +57,18 @@ describe('pages.json', () => {
 		expect(pages.map((page) => page.path).sort()).toEqual(routes.sort());
 	});
 
+	it('keeps the guides in a Japanese menu group of their own, without the index page', () => {
+		const groups = navGroups('ja');
+		expect(groups.map(({ group }) => group).slice(0, 2)).toEqual(['places', 'guides']);
+		expect(groups[1].items.map(({ id }) => id)).toEqual([
+			'beacon-upkeep',
+			'after-beacon-trial',
+			'positioning-without-gps',
+			'what-to-prepare'
+		]);
+		expect(navGroups('en').map(({ group }) => group)).not.toContain('guides');
+	});
+
 	it('gives svelte.config.js the same entries as prerenderEntries()', () => {
 		// A glob rather than an import: the type check would otherwise include the config file.
 		const { '/svelte.config.js': config } = import.meta.glob<{

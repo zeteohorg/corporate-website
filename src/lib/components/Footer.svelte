@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/stores';
 	import { translations } from '$lib/i18n/translations';
+	import { pageLink } from '$lib/components/guide/guide';
 	import { navGroups, type NavGroup } from '$lib/pages/registry';
 
 	const lang = $derived(($page.params.lang ?? 'en') as keyof typeof translations);
@@ -12,9 +13,11 @@
 	const year = new Date().getFullYear();
 
 	type FooterLink = { href: string; label: string; external?: boolean };
+	type FooterColumn = { id: string; title: string; href?: string; links: FooterLink[] };
 
 	const titles: Record<NavGroup['group'], string> = $derived({
 		places: common.nav.industries.title,
+		guides: lang === 'ja' ? 'ガイド' : 'Guides',
 		products: t.product,
 		embed: lang === 'ja' ? '開発・販売企業の方へ' : 'For makers',
 		resources: t.resources,
@@ -22,10 +25,12 @@
 		legal: t.legal
 	});
 
-	const columns: Array<{ id: string; title: string; links: FooterLink[] }> = $derived([
+	const columns: FooterColumn[] = $derived([
 		...navGroups(lang).map(({ group, items }) => ({
 			id: group,
 			title: titles[group],
+			// The guides have an index page; the group only exists where that page does.
+			href: group === 'guides' ? pageLink('guides', lang).href : undefined,
 			links: items
 		})),
 		{
@@ -62,11 +67,22 @@
 
 			<nav aria-label="Footer">
 				<ul
-					class="grid grid-cols-2 gap-x-6 gap-y-8 md:flex md:flex-wrap md:justify-between lg:gap-x-10"
+					class="grid grid-cols-2 gap-x-6 gap-y-8 md:flex md:flex-wrap md:justify-between lg:justify-start lg:gap-x-10"
 				>
 					{#each columns as column (column.id)}
 						<li>
-							<h2 class="text-[13px] font-bold">{column.title}</h2>
+							<h2 class="text-[13px] font-bold">
+								{#if column.href}
+									<a
+										href={column.href}
+										class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+									>
+										{column.title}
+									</a>
+								{:else}
+									{column.title}
+								{/if}
+							</h2>
 							<ul class="mt-2">
 								{#each column.links as link (link.href)}
 									<li>
