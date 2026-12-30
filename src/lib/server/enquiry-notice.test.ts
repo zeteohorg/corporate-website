@@ -1,5 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import onSubmission from '../../../functions/submission-created';
+import formSource from '../components/enquiry/EnquiryForm.svelte?raw';
+import {
+	DOORS,
+	FORM_LANGUAGES,
+	FORM_NAME,
+	INQUIRY_TYPES,
+	SOURCES
+} from '../components/enquiry/fields';
+import { translations } from '../i18n/translations';
+import { pageByPath, prerenderEntries } from '../pages/registry';
 import { buildNotice } from './enquiry-notice';
 
 const PERSONAL = {
@@ -22,7 +32,7 @@ const submission = {
 		ip: '192.0.2.1',
 		'inquiry-type': 'astra_poc',
 		lang: 'ja',
-		sf_door: 'top-hero',
+		sf_door: 'embed',
 		sf_page: '/ja/news/',
 		'hear-about-us': 'ceatec-2026'
 	}
@@ -44,7 +54,7 @@ describe('buildNotice', () => {
 				'Form: contact-form',
 				'Inquiry type: astra_poc',
 				'Language: ja',
-				'Door: top-hero',
+				'Door: embed',
 				'Page: /ja/news/',
 				'Heard about us: ceatec-2026',
 				'Received: 2026-01-02 03:04 UTC'
@@ -68,17 +78,95 @@ describe('buildNotice', () => {
 		);
 	});
 
-	it.each(Object.entries(PERSONAL))('drops a %s typed into a permitted field', (_, value) => {
-		const fields = ['inquiry-type', 'lang', 'sf_door', 'sf_page', 'hear-about-us', 'form-name'];
-		const data = Object.fromEntries(fields.map((field) => [field, value]));
-		const text = buildNotice({ ...withData(data), form_name: value });
-		expectNoPersonalData(text);
-		expect(text).toBe('New enquiry\nReceived: 2026-01-02 03:04 UTC');
+	const FIELDS = {
+		'form-name': 'Form: other',
+		'inquiry-type': 'Inquiry type: other',
+		lang: 'Language: other',
+		sf_door: 'Door: other',
+		sf_page: 'Page: other page',
+		'hear-about-us': 'Heard about us: other'
+	};
+	const UNKNOWN = [
+		...Object.values(PERSONAL),
+		'Hanako',
+		'Hanako_Example',
+		'/090-1234-5678',
+		'/en/090-1234-5678/',
+		'/hanako@example.com',
+		'/ja/blog/hanako@example.com/'
+	];
+
+	it.each(Object.entries(FIELDS))('never shows an unknown value of %s', (field, line) => {
+		for (const value of UNKNOWN) {
+			const text = buildNotice({ ...withData({ [field]: value }), form_name: undefined });
+			expect(text).not.toContain(value);
+			expect(text.split('\n')).toContain(line);
+		}
 	});
+
+	it('does not show an unknown form name given by the host', () => {
+		expect(buildNotice({ form_name: 'Hanako' })).toBe('New enquiry\nForm: other');
+	});
+
+	it.each([
+		['form-name', 'Form', [FORM_NAME]],
+		['inquiry-type', 'Inquiry type', INQUIRY_TYPES],
+		['lang', 'Language', FORM_LANGUAGES],
+		['sf_door', 'Door', DOORS.filter(Boolean)],
+		['sf_page', 'Page', [...prerenderEntries(), '/ja/news/2026-06-09/', '/en/blog/a-post-2/']],
+		['hear-about-us', 'Heard about us', SOURCES]
+	])('shows every real value of %s', (field, label, values) => {
+		for (const value of values) {
+			expect(buildNotice({ data: { [field]: value } })).toBe(`New enquiry\n${label}: ${value}`);
+		}
+	});
+
+	it.each(['', '/', '/company', '/company/', '/nowhere/', '/company/team/', '/Company/'])(
+		'knows the same pages as the registry: "%s"',
+		(path) => {
+			const shown = pageByPath(path) ? `/en${path}` : 'other page';
+			expect(buildNotice({ data: { sf_page: `/en${path}` } })).toBe(`New enquiry\nPage: ${shown}`);
+		}
+	);
+
+	it.each(['/company/', '/fr/company/', '/en/blog/Hanako/', '/en/blog/a/b/', '/english/'])(
+		'does not show the page %s',
+		(path) => {
+			expect(buildNotice({ data: { sf_page: path } })).toBe('New enquiry\nPage: other page');
+		}
+	);
 
 	it('shows only the path of the page', () => {
 		const url = 'https://site.example/en/?email=hanako@example.com#Hanako';
 		expect(buildNotice(withData({ sf_page: url }))).toContain('\nPage: /en/\n');
+	});
+});
+
+describe('allowed values', () => {
+	/** Names in the braces of a line of the form's script: `const online = $derived({ a, 'b-c': d })` */
+	const namesIn = (line: RegExp) =>
+		(formSource.match(line)?.[1] ?? '')
+			.split(',')
+			.map((part) => part.split(':')[0].trim().replaceAll("'", ''));
+
+	// The tests cannot render a component, so the values are read from what the form is built from
+	it.each(FORM_LANGUAGES)('are the ones the form sends (%s)', (lang) => {
+		const { common, top } = translations[lang];
+		expect(Object.keys(top.poc.form.inquiryOptions)).toEqual([...INQUIRY_TYPES]);
+
+		const renamed = namesIn(/const \{ (.*), \.\.\.others \} = \$derived\(options\)/);
+		const others = Object.keys(common.contact.hearAboutUs.options).filter(
+			(key) => !renamed.includes(key)
+		);
+		const pinned = namesIn(/const pinned = \$derived\(\{ (.*) \}\)/);
+		const online = namesIn(/const online = \$derived\(\{ (.*) \}\)/);
+		// The first option is the empty placeholder
+		expect([...pinned, ...online, ...others]).toEqual(['', ...SOURCES]);
+		expect(formSource).toContain('{ ...pinned, ...online, ...others }');
+	});
+
+	it('include the name of the form', () => {
+		expect(formSource).toContain(`name="form-name" value="${FORM_NAME}"`);
 	});
 });
 

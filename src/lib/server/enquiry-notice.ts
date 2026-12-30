@@ -1,3 +1,16 @@
+import {
+	DOORS,
+	FORM_LANGUAGES,
+	FORM_NAME,
+	INQUIRY_TYPES,
+	SOURCES
+} from '../components/enquiry/fields';
+// Not through pages/registry.ts: it reads `import.meta.env`, which only exists under Vite, so
+// importing it would stop the deployed function from loading. A test compares the two.
+import pages from '../pages/pages.json';
+
+const OTHER_PAGE = 'other page';
+
 /** The fields used from Netlify's form submission. `data` also holds personal data. */
 export interface FormSubmission {
 	id?: string;
@@ -6,19 +19,27 @@ export interface FormSubmission {
 	data?: Record<string, unknown> | null;
 }
 
-// Anyone can post any value to a public form, so an accepted field is shown only when it looks
-// like one of the site's own codes or paths. Free text, e-mail addresses and phone numbers do not.
-const CODE = /^[a-z][a-z0-9_-]{0,39}$/i;
-const PATH = /^\/[a-z0-9/_-]{0,119}$/i;
-
-function matching(value: unknown, pattern: RegExp): string | undefined {
-	return typeof value === 'string' && pattern.test(value) ? value : undefined;
+// Anyone can post any value to a public form, so a value is shown only when it is one the site's
+// own form can send. A pattern is not enough: a name or a phone number can look like a code.
+function known(value: unknown, allowed: readonly string[]): string | undefined {
+	if (value === undefined || value === null || value === '') return undefined;
+	return typeof value === 'string' && allowed.includes(value) ? value : 'other';
 }
 
-/** Path of a page address, without the query and fragment (they can carry personal data). */
+const POST_PATH = /^\/(blog|news)\/[a-z0-9-]+\/$/;
+
+/** Path of one of the site's pages, without the query and fragment. */
 function pagePath(value: unknown): string | undefined {
-	if (typeof value !== 'string' || !URL.canParse(value, 'https://site.invalid')) return undefined;
-	return matching(new URL(value, 'https://site.invalid').pathname, PATH);
+	if (value === undefined || value === null || value === '') return undefined;
+	if (typeof value !== 'string' || !URL.canParse(value, 'https://site.invalid')) return OTHER_PAGE;
+	const { pathname } = new URL(value, 'https://site.invalid');
+	const lang = FORM_LANGUAGES.find((code) => `${pathname}/`.startsWith(`/${code}/`));
+	if (!lang) return OTHER_PAGE;
+	const path = pathname.slice(lang.length + 1);
+	// Same rule as pageByPath: the trailing slash is optional
+	const withSlash = path.endsWith('/') ? path : `${path}/`;
+	const isKnown = pages.some((page) => page.path === withSlash) || POST_PATH.test(path);
+	return isKnown ? pathname : OTHER_PAGE;
 }
 
 function submissionTime(value: unknown): string | undefined {
@@ -33,14 +54,13 @@ function submissionTime(value: unknown): string | undefined {
  */
 export function buildNotice(submission: FormSubmission, inboxUrl?: string): string {
 	const data = submission.data ?? {};
-	const form = matching(submission.form_name, CODE) ?? matching(data['form-name'], CODE);
 	const lines: [string, string | undefined][] = [
-		['Form', form],
-		['Inquiry type', matching(data['inquiry-type'], CODE)],
-		['Language', matching(data.lang, CODE)],
-		['Door', matching(data.sf_door, CODE)],
+		['Form', known(submission.form_name || data['form-name'], [FORM_NAME])],
+		['Inquiry type', known(data['inquiry-type'], INQUIRY_TYPES)],
+		['Language', known(data.lang, FORM_LANGUAGES)],
+		['Door', known(data.sf_door, DOORS)],
 		['Page', pagePath(data.sf_page)],
-		['Heard about us', matching(data['hear-about-us'], CODE)],
+		['Heard about us', known(data['hear-about-us'], SOURCES)],
 		['Received', submissionTime(submission.created_at)],
 		['Open', inboxUrl || undefined]
 	];

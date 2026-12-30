@@ -1,4 +1,20 @@
-export type Door = 'site' | 'embed' | '';
+// The values the form can send. The chat notice shows no others, and a test compares these lists
+// with the options EnquiryForm.svelte renders.
+export const FORM_NAME = 'contact-form';
+export const FORM_LANGUAGES = ['en', 'ja'] as const;
+export const INQUIRY_TYPES = ['astra_poc', 'demo', 'vendor', 'other'] as const;
+export const SOURCES = [
+	'ceatec-2026',
+	'search',
+	'social-media',
+	'ai-assistant',
+	'referral',
+	'event',
+	'other'
+] as const;
+export const DOORS = ['site', 'embed', ''] as const;
+
+export type Door = (typeof DOORS)[number];
 export type FieldErrors = Partial<Record<string, 'required' | 'invalidEmail'>>;
 
 /** The door named in the address (`?door=embed`); '' when missing or unknown. */
