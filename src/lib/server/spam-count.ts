@@ -28,6 +28,9 @@ export interface SpamCheckOptions {
 	fetch?: typeof fetch;
 }
 
+/** A failure whose message is written here, without a token or any content, so it can be posted. */
+class SpamCheckError extends Error {}
+
 /** Reads every page of an API list. Errors name the status only, never the answer's content. */
 async function listAll<T>(path: string, apiToken: string, fetcher: typeof fetch): Promise<T[]> {
 	const items: T[] = [];
@@ -45,10 +48,11 @@ async function listAll<T>(path: string, apiToken: string, fetcher: typeof fetch)
 			body = response.ok ? await response.json() : undefined;
 		} catch (error) {
 			// Only the error's name: the message can quote the token or a submission
-			throw new Error(`API request failed (${error instanceof Error ? error.name : 'unknown'})`);
+			const name = error instanceof Error ? error.name : 'unknown';
+			throw new SpamCheckError(`the host API request failed (${name})`);
 		}
-		if (!response.ok) throw new Error(`The API returned ${response.status}`);
-		if (!Array.isArray(body)) throw new Error('The API did not return a list');
+		if (!response.ok) throw new SpamCheckError(`the host API answered ${response.status}`);
+		if (!Array.isArray(body)) throw new SpamCheckError('the host API did not return a list');
 		items.push(...body);
 		// https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/#pagination
 		if (!/rel="?next"?/.test(response.headers.get('link') ?? '')) return items;
@@ -63,7 +67,7 @@ async function spamTimes({ siteId, apiToken, formName, fetch: fetcher = fetch }:
 		fetcher
 	);
 	const form = forms.find(({ name }) => name === formName);
-	if (!form) throw new Error(`The site has no form named ${formName}`);
+	if (!form) throw new SpamCheckError(`the site has no form named ${formName}`);
 	const entries = await listAll<{ created_at: string }>(
 		`/forms/${encodeURIComponent(form.id)}/submissions?state=spam`,
 		apiToken,
@@ -109,4 +113,23 @@ export async function checkSpam(options: SpamCheckOptions): Promise<number> {
 	}
 	await store.setJSON(STATE_KEY, { checkedAt: now, newest });
 	return count;
+}
+
+/**
+ * Posts that the check failed, so that a broken check does not look like a day without spam.
+ * Throws if Matrix fails.
+ */
+export async function reportFailure(
+	error: unknown,
+	{ matrix, now = Date.now(), fetch: fetcher }: Pick<SpamCheckOptions, 'matrix' | 'now' | 'fetch'>
+): Promise<void> {
+	// The message of any other error comes from a library and could quote anything
+	const reason = error instanceof SpamCheckError ? error.message : 'see the function log';
+	await sendNotice({
+		...matrix,
+		// One id per day (UTC), so a retry does not post again
+		txnId: `spam-check-failed-${new Date(now).toISOString().slice(0, 10)}`,
+		text: `The spam check failed: ${reason}`,
+		fetch: fetcher
+	});
 }

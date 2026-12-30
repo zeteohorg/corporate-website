@@ -47,7 +47,10 @@ describe('figures', () => {
 		['時間を3分の1に', '3 分の1'],
 		['10名以内', '10 名'],
 		['資本金1,530万円', '15300000 JPY'],
-		['worked 42h 15m', '42 h 15m']
+		['worked 42h 15m', '42 h 15m'],
+		['1日30分の削減', '30 minutes'],
+		['1日5時間を削減', '5 hours'],
+		['2026年10月6日30%削減', '30 %']
 	])('finds the figure in "%s"', (text, expected) => {
 		expect(figures(text).join('|')).toBe(expected);
 	});

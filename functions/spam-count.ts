@@ -1,5 +1,5 @@
 import { getStore } from '@netlify/blobs';
-import { checkSpam } from '../src/lib/server/spam-count';
+import { checkSpam, reportFailure } from '../src/lib/server/spam-count';
 
 // The project has no Node type definitions
 declare const process: { env: Record<string, string | undefined> };
@@ -21,17 +21,24 @@ export default async (): Promise<void> => {
 		return;
 	}
 
+	const matrix = { homeserverUrl, accessToken, roomId };
+	const messageOf = (error: unknown) => (error instanceof Error ? error.message : 'unknown');
 	try {
 		const count = await checkSpam({
 			siteId,
 			apiToken,
 			formName: 'contact-form',
 			store: getStore('spam-count'),
-			matrix: { homeserverUrl, accessToken, roomId }
+			matrix
 		});
 		console.log(`Spam count: ${count} new`);
 	} catch (error) {
 		// checkSpam's messages hold neither a token nor any part of a submission
-		console.error('Spam count: failed:', error instanceof Error ? error.message : 'unknown');
+		console.error('Spam count: failed:', messageOf(error));
+		try {
+			await reportFailure(error, { matrix });
+		} catch (noticeError) {
+			console.error('Spam count: failure notice not sent:', messageOf(noticeError));
+		}
 	}
 };

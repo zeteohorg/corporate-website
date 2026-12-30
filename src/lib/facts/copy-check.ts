@@ -149,7 +149,10 @@ export function findWording(segments: Segment[], phrases: string[]) {
 	});
 }
 
-/** Dates, clock times, links and CSS values: removed before looking for figures. */
+/**
+ * Dates, clock times, links and CSS values: replaced by spaces before looking for figures. Not by a
+ * word character: FIGURE skips a number that follows one, as in "1日30分".
+ */
 const NOT_FIGURES = [
 	/https?:\/\/\S+/g,
 	/[\w:-]+-\[[^\]]*\]/g, // Tailwind arbitrary value
@@ -209,7 +212,7 @@ const canonicalValue = (value: string) =>
 export function findFigures(segments: Segment[]) {
 	return segments.flatMap(({ text, line }) => {
 		const clean = NOT_FIGURES.reduce(
-			(rest, pattern) => rest.replace(pattern, (m) => m.replace(/[^\n]/g, '_')),
+			(rest, pattern) => rest.replace(pattern, (m) => m.replace(/[^\n]/g, ' ')),
 			normalize(text)
 		);
 		return [...clean.matchAll(FIGURE)].flatMap((match) => {
