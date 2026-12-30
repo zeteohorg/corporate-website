@@ -2,6 +2,7 @@
 title: 'Unlock the Secret to Business Efficiency: How to Choose the Right Indoor Location System'
 description: A detailed analysis of indoor real-time positioning technologies from cost and accuracy perspectives.
 date: 2024-02-12
+updated: 2026-12-31
 published: true
 author:
   name: Satomi Le Guiily
@@ -12,40 +13,98 @@ thumbnail:
   alt: Indoor location technology
 ---
 
+To choose the right indoor location system, weigh three things: the accuracy you need, the implementation cost, and your site environment. UWB fits when accuracy takes priority over cost, BLE balances cost and accuracy, WiFi suits sites with existing infrastructure where about 5 meters is acceptable, and NFC works when you do not need real-time positions. If you cannot use beacons, inertial navigation (INS) is an alternative.
+
 Indoor location systems, sometimes called Real-Time Location Systems (RTLS), are used by an increasing number of businesses. They can offer benefits like improved safety, process optimization, and efficiency increase. What enables those benefits is the ability of indoor location systems to locate personnel, clients, and assets in closed areas, where the Global Navigation Satellite Systems (GNSS, like the American GPS or European Galileo) are unreliable. However, it can be confusing to navigate through all the available technologies.
 
 This article will review the most common technologies with their pros and cons.
 
+<table>
+	<caption>Comparison of indoor positioning technologies</caption>
+	<thead>
+		<tr>
+			<th scope="col">Technology</th>
+			<th scope="col">Installed equipment</th>
+			<th scope="col">Typical accuracy</th>
+			<th scope="col">Real-time positioning of people</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<th scope="row">GNSS</th>
+			<td>Uses satellite signals</td>
+			<td>&lt; 10m</td>
+			<td>Suitable (generally not recommended indoors)</td>
+		</tr>
+		<tr>
+			<th scope="row">BLE</th>
+			<td>Beacons</td>
+			<td>50cm-3m</td>
+			<td>Suitable</td>
+		</tr>
+		<tr>
+			<th scope="row">Wifi</th>
+			<td>WiFi equipment (existing can be used)</td>
+			<td>3m-6m</td>
+			<td>Suitable</td>
+		</tr>
+		<tr>
+			<th scope="row">UWB</th>
+			<td>Beacons</td>
+			<td>&lt; 1m</td>
+			<td>Suitable</td>
+		</tr>
+		<tr>
+			<th scope="row">NFC</th>
+			<td>NFC tags</td>
+			<td>-</td>
+			<td>Not suitable</td>
+		</tr>
+		<tr>
+			<th scope="row">INS</th>
+			<td>No beacons needed</td>
+			<td>&lt; 10m</td>
+			<td>Suitable</td>
+		</tr>
+		<tr>
+			<th scope="row">Next-generation RTLS</th>
+			<td>Combines INS and AI</td>
+			<td>&lt; 3m</td>
+			<td>Suitable</td>
+		</tr>
+	</tbody>
+</table>
+
 ## How Does it Work?
 
-Indoor positioning technologies can be broadly classified into two types: those that use external devices such as beacons (sometimes called locators), and those that use sensors such as inertial tracking.
+Indoor positioning technologies can be broadly classified into two types: those that use external devices such as beacons (sometimes called locators), and those that use sensors such as inertial navigation.
 
 When using beacons, triangulation, and trilateration are used to calculate the position.
 
 ### Trilateration
 
-Trilateration uses the distance of at least three beacons near the target to track. This distance is usually inferred via Time of Flight (ToF), Two Way Ranging (TWR), or Time Difference of Arrival (TDoA).
+Trilateration uses the distance of at least three beacons near the target to locate it. This distance is usually inferred via Time of Flight (ToF), Two Way Ranging (TWR), or Time Difference of Arrival (TDoA).
 
 - **Time of Flight (ToF)**: method of measuring distance by sending a signal from a sender to a receiver and measuring the time it takes for the signal to travel between the two points. LiDAR and ultrasonic sensors also use ToF.
 - **Two Way Ranging (TWR)**: measures the time the signals travel back and forth between the beacons and the target. TWR is known for its high accuracy but is more complex to set up because it requires synchronized clocks.
 - **Time Difference of Arrival (TDoA)**: measures the difference in arrival times of signals at multiple receivers (like satellites). The GPS and other GNSS use TDoA.
 
-![三辺測量](/images/blog/tech/sanpen.png)
+![Trilateration diagram: circles around three beacons meet at one point, which is the position of the target](/images/blog/tech/sanpen.png)
 
-Trilateration: we compute the target's position using the distance between at least three beacons or more and the object to track.
+Trilateration: we compute the target's position using the distance between at least three beacons or more and the object to locate.
 
 ### Triangulation
 
 Some beacons equipped with multiple antennas can estimate the angle at which a received signal is. There are two standard methods: Angle of Arrival (AoA) and Angle of Departure (AoD).
 
-![三角測量](/images/blog/tech/sankaku.png)
+![Triangulation diagram: two beacons with antenna arrays each estimate a signal angle, and the two lines meet at the target](/images/blog/tech/sankaku.png)
 
 Triangulation: using 2 beacons or more, we can locate a target. Bluetooth devices use an array of antennas to estimate the angle at which a signal is received.
-Beacons come with their pros and cons. The accuracy is usually good or great but at the cost of a complex deployment. Installing 1000+ beacons for tracking assets in multiple buildings is not uncommon. Inertial navigation offers an alternative to using beacons.
+Beacons come with their pros and cons. The accuracy is usually good or great but at the cost of a complex deployment. Installing 1000+ beacons for locating assets in multiple buildings is not uncommon. Inertial navigation offers an alternative to using beacons.
 
 ### Inertial Navigation
 
-Inertial navigation is a self-contained navigation technology that tracks an object's position and orientation relative to a known starting point, direction, and velocity using measurements from accelerometers and gyroscopes. A key advantage of this method is that it's self-contained and doesn't require beacons. However, many inertial navigation systems face challenges with high costs and limited accuracy.
+Inertial navigation is a self-contained navigation technology that determines an object's position and orientation relative to a known starting point, direction, and velocity using measurements from accelerometers and gyroscopes. A key advantage of this method is that it's self-contained and doesn't require beacons. However, many inertial navigation systems face challenges with high costs and limited accuracy.
 
 ## What Technologies Are Available?
 
@@ -54,27 +113,89 @@ Let's examine the four key aspects of the most well-known indoor positioning sys
 - Implementation Cost: What are the costs associated with adopting this solution?
 - Accuracy: What level of accuracy can typically be expected?
 - Flexibility: How difficult is it to start a Proof of Concept (PoC)? And what about more complex indoor environments like metallurgy facilities, steel mills, or ships?
-- Suitability for real-time human positioning (or tracking)?
+- Suitability for real-time positioning of people?
 
-Let's dive in.
+In the tables below, more ¥ marks mean a higher cost and more ★ marks mean more flexibility. Let's dive in.
 
 ## GNSS（Global Navigation Satellite System）
 
 While GNSS systems like American GPS and Chinese BeiDou are widely used for outdoor positioning, their performance changes dramatically when used indoors, making them generally not recommended for indoor positioning systems. While GNSS might be considered depending on the situation, in most cases, RTLS (Real-Time Location System) requires more accurate and reliable technologies.
-![GNSS](/images/blog/tech/1.png)
+
+<table>
+	<caption>GNSS: cost, accuracy, flexibility and suitability</caption>
+	<tbody>
+		<tr>
+			<th scope="row">Implementation cost</th>
+			<td>¥¥ (2)</td>
+		</tr>
+		<tr>
+			<th scope="row">Accuracy</th>
+			<td>&lt; 10m</td>
+		</tr>
+		<tr>
+			<th scope="row">Flexibility</th>
+			<td>★★★ (3)</td>
+		</tr>
+		<tr>
+			<th scope="row">Real-time positioning of people</th>
+			<td>Suitable</td>
+		</tr>
+	</tbody>
+</table>
 
 ## BLE (Bluetooth & Bluetooth Low Energy)
 
-Bluetooth uses radio waves for communication between devices. BLE (Bluetooth Low Energy) is a type of Bluetooth that's widely used in indoor positioning systems due to its low power consumption and long battery life. Furthermore, BLE-enabled indoor positioning systems can perform real-time tracking, geofencing (a system that automatically executes predetermined actions, such as sending messages when specific people or objects enter or exit virtual fences set up on a map), and proximity alerts.
+Bluetooth uses radio waves for communication between devices. BLE (Bluetooth Low Energy) is a type of Bluetooth that's widely used in indoor positioning systems due to its low power consumption and long battery life. Furthermore, BLE-enabled indoor positioning systems can perform real-time positioning, geofencing (a system that automatically executes predetermined actions, such as sending messages when specific people or objects enter or exit virtual fences set up on a map), and proximity alerts.
 
-![BLE](/images/blog/tech/2.png)
+<table>
+	<caption>BLE: cost, accuracy, flexibility and suitability</caption>
+	<tbody>
+		<tr>
+			<th scope="row">Implementation cost</th>
+			<td>¥¥ (2)</td>
+		</tr>
+		<tr>
+			<th scope="row">Accuracy</th>
+			<td>50cm-3m</td>
+		</tr>
+		<tr>
+			<th scope="row">Flexibility</th>
+			<td>★ (1)</td>
+		</tr>
+		<tr>
+			<th scope="row">Real-time positioning of people</th>
+			<td>Suitable</td>
+		</tr>
+	</tbody>
+</table>
 
-Since BLE requires beacons, it involves significant installation costs and time, making it less suitable for complex environments like power plants and construction sites. Additionally, when tracking is needed across both indoor and outdoor areas, the setup can become more complicated. Furthermore, Bluetooth signals are affected by metal structures and concrete, and their communication range is limited. High ceilings can also make beacon deployment challenging. Regarding power supply, BLE beacons can operate on batteries for several months. However, in terms of cost-performance balance, BLE offers good coverage with accuracy under 1.5 meters.
+Since BLE requires beacons, it involves significant installation costs and time, making it less suitable for complex environments like power plants and construction sites. Additionally, when positioning is needed across both indoor and outdoor areas, the setup can become more complicated. Furthermore, Bluetooth signals are affected by metal structures and concrete, and their communication range is limited. High ceilings can also make beacon deployment challenging. Regarding power supply, BLE beacons can operate on batteries for several months. However, in terms of cost-performance balance, BLE offers good coverage with accuracy under 1.5 meters.
 
 ## Wifi
 
 WiFi is now ubiquitous and can be used anywhere, anytime. As a result, indoor positioning systems that utilize this technology have a lower barrier to entry compared to BLE. However, they face the challenge of lower accuracy.
-![Wifi](/images/blog/tech/3.png)
+
+<table>
+	<caption>Wifi: cost, accuracy, flexibility and suitability</caption>
+	<tbody>
+		<tr>
+			<th scope="row">Implementation cost</th>
+			<td>¥¥ (2)</td>
+		</tr>
+		<tr>
+			<th scope="row">Accuracy</th>
+			<td>3m-6m</td>
+		</tr>
+		<tr>
+			<th scope="row">Flexibility</th>
+			<td>★★★ (3)</td>
+		</tr>
+		<tr>
+			<th scope="row">Real-time positioning of people</th>
+			<td>Suitable</td>
+		</tr>
+	</tbody>
+</table>
 
 If you already have existing WiFi infrastructure and can accept accuracy within approximately 5 meters, WiFi becomes an excellent choice. It offers more flexibility than Bluetooth due to its wider range. However, it can still be affected by metal structures and concrete. Also, it's important to note that the beacons need to be connected to an external power source. In other cases, you might want to consider other technologies mentioned here.
 
@@ -82,7 +203,27 @@ If you already have existing WiFi infrastructure and can accept accuracy within 
 
 UWB (Ultra-Wideband) is a relatively new technology. This wireless technology operates in the frequency band of 3.1 to 10.6 GHz. It uses very short radio pulses and ToF (Time of Flight) to determine the position of objects. While it can provide extremely high accuracy, it is more expensive than the technologies previously introduced.
 
-![UWB](/images/blog/tech/4.png)
+<table>
+	<caption>UWB: cost, accuracy, flexibility and suitability</caption>
+	<tbody>
+		<tr>
+			<th scope="row">Implementation cost</th>
+			<td>¥¥¥¥ (4)</td>
+		</tr>
+		<tr>
+			<th scope="row">Accuracy</th>
+			<td>&lt; 1m</td>
+		</tr>
+		<tr>
+			<th scope="row">Flexibility</th>
+			<td>★ (1)</td>
+		</tr>
+		<tr>
+			<th scope="row">Real-time positioning of people</th>
+			<td>Suitable</td>
+		</tr>
+	</tbody>
+</table>
 
 UWB also requires beacons and has an intermediate range between Bluetooth and WiFi. It is affected by environmental factors such as metal structures. Nevertheless, when proper coverage is ensured, it can achieve indoor positioning accuracy of less than 1 meter. The beacons typically can operate on batteries for over 10 months. If accuracy takes priority over cost and the indoor environment is suitable, UWB is the optimal technology.
 
@@ -90,20 +231,81 @@ UWB also requires beacons and has an intermediate range between Bluetooth and Wi
 
 Surprisingly, Near Field Communication (NFC) can be used for non-real-time indoor positioning systems. Simply touching NFC tags allows you to identify the location of objects or people within a building. NFC can be utilized for simple and robust non-real-time positioning systems.
 
-![NFC](/images/blog/tech/5.png)
+<table>
+	<caption>NFC: cost, accuracy, flexibility and suitability</caption>
+	<tbody>
+		<tr>
+			<th scope="row">Implementation cost</th>
+			<td>¥¥ (2)</td>
+		</tr>
+		<tr>
+			<th scope="row">Accuracy</th>
+			<td>-</td>
+		</tr>
+		<tr>
+			<th scope="row">Flexibility</th>
+			<td>★ (1)</td>
+		</tr>
+		<tr>
+			<th scope="row">Real-time positioning of people</th>
+			<td>Not suitable</td>
+		</tr>
+	</tbody>
+</table>
 
 ## INS(Inertial Navigation System)
 
-![INS](/images/blog/tech/6.png)
+<table>
+	<caption>INS: cost, accuracy, flexibility and suitability</caption>
+	<tbody>
+		<tr>
+			<th scope="row">Implementation cost</th>
+			<td>¥¥¥¥ (4)</td>
+		</tr>
+		<tr>
+			<th scope="row">Accuracy</th>
+			<td>&lt; 10m</td>
+		</tr>
+		<tr>
+			<th scope="row">Flexibility</th>
+			<td>★★★★ (4)</td>
+		</tr>
+		<tr>
+			<th scope="row">Real-time positioning of people</th>
+			<td>Suitable</td>
+		</tr>
+	</tbody>
+</table>
 
-INS (Inertial Navigation Systems) tracks object positions using accelerometers and gyroscopes. This technology is commonly used in boats, submarines, and aircraft.
+INS (Inertial Navigation Systems) determines object positions using accelerometers and gyroscopes. This technology is commonly used in boats, submarines, and aircraft.
 
 When high accuracy is required, INS needs expensive wearable devices. If you can afford to use beacons, BLE or UWB would be better options.
 
 ## Next-Generation RTLS
 
-Zeteoh TRAILS provides a flexible solution that combines INS and AI (Artificial Intelligence). This enables indoor positioning system deployment in just hours instead of weeks. Additionally, TRAILS can track positions across both indoor and outdoor spaces.
-![次世代RTLS](/images/blog/tech/7.png)
+Zeteoh TRAILS provides a flexible solution that combines INS and AI (Artificial Intelligence). This enables indoor positioning system deployment in just hours instead of weeks. Additionally, TRAILS can determine positions across both indoor and outdoor spaces.
+
+<table>
+	<caption>Next-generation RTLS: cost, accuracy, flexibility and suitability</caption>
+	<tbody>
+		<tr>
+			<th scope="row">Implementation cost</th>
+			<td>¥ (1)</td>
+		</tr>
+		<tr>
+			<th scope="row">Accuracy</th>
+			<td>&lt; 3m</td>
+		</tr>
+		<tr>
+			<th scope="row">Flexibility</th>
+			<td>★★★★ (4)</td>
+		</tr>
+		<tr>
+			<th scope="row">Real-time positioning of people</th>
+			<td>Suitable</td>
+		</tr>
+	</tbody>
+</table>
 
 ## Summary
 
