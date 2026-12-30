@@ -160,5 +160,18 @@
 			"group": "resources",
 			"order": 5
 		}
+	},
+	{
+		"id": "after-beacon-trial",
+		"path": "/guides/after-beacon-trial/",
+		"langs": ["ja"],
+		"label": {
+			"en": "After a beacon trial (Japanese)",
+			"ja": "ビーコン実証後の見直し"
+		},
+		"nav": {
+			"group": "resources",
+			"order": 6
+		}
 	}
 ]

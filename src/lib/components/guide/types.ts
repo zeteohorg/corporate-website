@@ -1,3 +1,5 @@
+import type { GuideLink } from './guide';
+
 /** Text, or ids of facts.json for product statements and figures. */
 export type GuideCell = string | { facts: string[] };
 
@@ -32,4 +34,6 @@ export type GuideContent = {
 	reviewedOn: string;
 	/** Ids of pages in pages.json */
 	related: string[];
+	/** Blog posts to list after them: pages.json holds no posts */
+	posts?: GuideLink[];
 };
