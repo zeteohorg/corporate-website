@@ -2,6 +2,7 @@ import * as sitemap from 'super-sitemap';
 import type { RequestHandler } from '@sveltejs/kit';
 import { SITE_ORIGIN } from '$lib/origin';
 import { alternatesFor, pageByPath } from '$lib/pages/registry';
+import { loadShows } from '$lib/shows';
 import * as YAML from 'yaml';
 
 type ParsedPost = { slug: string; lang: string; lastmod: string };
@@ -74,11 +75,19 @@ export const GET: RequestHandler = async () => {
 	for (const { slug, lang } of blogPosts) blog.validPaths.add(`/${lang}/blog/${slug}`);
 	for (const { slug, lang } of newsPosts) news.validPaths.add(`/${lang}/news/${slug}`);
 
-	// Blog/news paths exist only for the languages the post was written in,
+	const showPaths = new Set(
+		(['en', 'ja'] as const).flatMap((lang) =>
+			loadShows(lang).map(({ slug }) => `/${lang}/shows/${slug}`)
+		)
+	);
+	const showSlugs = new Set([...showPaths].map((path) => path.split('/').pop()!));
+
+	// Blog, news and show paths exist only for the languages they were written in,
 	// static pages for the languages listed in the page registry.
 	const exists = (path: string) => {
 		if (/^\/(en|ja)\/blog\/.+$/.test(path)) return blog.validPaths.has(path);
 		if (/^\/(en|ja)\/news\/.+$/.test(path)) return news.validPaths.has(path);
+		if (/^\/(en|ja)\/shows\/.+$/.test(path)) return showPaths.has(path);
 		const pagePath = withoutLang(path);
 		return (
 			pageByPath(pagePath)?.sitemap !== false &&
@@ -91,6 +100,7 @@ export const GET: RequestHandler = async () => {
 		excludeRoutePatterns: ['^/stripe/.*', '.*\\(login\\).*'],
 		lang: { default: 'en', alternates: ['ja'] },
 		paramValues: {
+			'/[lang=lang]/shows/[slug]': [...showSlugs],
 			'/[lang=lang]/blog/[slug]': Array.from(blog.bySlug, ([slug, lastmod]) => ({
 				values: [slug],
 				lastmod

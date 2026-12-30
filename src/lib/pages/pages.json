@@ -134,5 +134,18 @@
 			"ja": "送信完了"
 		},
 		"sitemap": false
+	},
+	{
+		"id": "shows",
+		"path": "/shows/",
+		"langs": ["en", "ja"],
+		"label": {
+			"en": "Trade shows",
+			"ja": "展示会"
+		},
+		"nav": {
+			"group": "resources",
+			"order": 4
+		}
 	}
 ]
