@@ -247,6 +247,16 @@ export function findUnregistered(file: string, segments: Segment[], facts: reado
 	});
 }
 
+// ---------------------------------------------------------------- review dates
+
+/** Review dates (`reviewedOn`) in a guide's copy.ts that are more than twelve months old */
+export function findStaleReviews(source: string, today: string): string[] {
+	// ISO dates sort as text
+	const limit = `${Number(today.slice(0, 4)) - 1}${today.slice(4)}`;
+	const dates = [...source.matchAll(/\breviewedOn\s*[:=]\s*['"](\d{4}-\d{2}-\d{2})['"]/g)];
+	return dates.map(([, date]) => date).filter((date) => date < limit);
+}
+
 // ---------------------------------------------------------------- baseline
 
 /** Each entry accepts one occurrence. `fixed` counts entries that match nothing any more. */
