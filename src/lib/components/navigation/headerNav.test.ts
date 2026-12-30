@@ -9,11 +9,11 @@ const group = (name: NavGroup['group'], ...ids: string[]): NavGroup => ({
 const ids = (items: Array<{ id: string }>) => items.map(({ id }) => id);
 
 describe('headerNav', () => {
-	it('puts places in the menu, resources and the first company page in the bar', () => {
+	it('puts places in the menu, two resources and the first company page in the bar', () => {
 		const nav = headerNav([
 			group('places', 'a', 'b'),
 			group('products', 'c'),
-			group('resources', 'd', 'e'),
+			group('resources', 'd', 'e', 'not-shown'),
 			group('company', 'f', 'not-shown'),
 			group('legal', 'g')
 		]);

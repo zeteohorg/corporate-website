@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import redirects from '../../../_redirects?raw';
-import { chooseLanguage } from './language';
+import { chooseLanguage, otherLanguagePath } from './language';
 
 describe('chooseLanguage', () => {
 	it.each([
@@ -24,6 +24,20 @@ describe('chooseLanguage', () => {
 	it('ignores an unknown stored choice', () => {
 		expect(chooseLanguage(['en'], 'fr')).toBe('en');
 		expect(chooseLanguage(['ja'], null)).toBe('ja');
+	});
+});
+
+describe('otherLanguagePath', () => {
+	it.each([
+		['/ja/company/', 'ja', '/en/company/'],
+		['/en/', 'en', '/ja/'],
+		['/ja/approval-pack/', 'ja', '/en/']
+	])('%s → %s', (path, lang, expected) => {
+		expect(otherLanguagePath(path, lang)).toBe(expected);
+	});
+
+	it('sends a post without translation to the list', () => {
+		expect(otherLanguagePath('/ja/news/a-post/', 'ja', null)).toBe('/en/news/');
 	});
 });
 
