@@ -2,20 +2,21 @@
 	import { buttonVariants } from '$lib/components/ui/button';
 	import { page } from '$app/stores';
 	import ThemeToggle from './ThemeToggle.svelte';
-	import IndustriesDropdown from './navigation/IndustriesDropdown.svelte';
-	import ProductsDropdown from './navigation/ProductsDropdown.svelte';
+	import NavMenu from './navigation/NavMenu.svelte';
+	import { headerNav } from './navigation/headerNav';
 	import MobileMenu from './top/MobileMenu.svelte';
 	import Logo from './Logo.svelte';
 	import { translations } from '$lib/i18n/translations';
 	import { trackClick } from '$lib/analytics';
 	import { TOP_EVENTS, TOP_LINKS, topHref } from '$lib/config/top';
+	import { navGroups } from '$lib/pages/registry';
 	import { otherLanguage, otherLanguagePath } from '$lib/utils/language';
 
 	let { onTopPage = false }: { onTopPage?: boolean } = $props();
 
 	const lang = $derived(($page.params.lang ?? 'en') as keyof typeof translations);
-	const t = $derived(translations[lang]);
-	const nav = $derived(t.top.nav);
+	const nav = $derived(translations[lang].top.nav);
+	const { places, links } = $derived(headerNav(navGroups(lang)));
 	const href = (anchor: string) => topHref(lang, anchor, onTopPage);
 </script>
 
@@ -30,7 +31,7 @@
 
 			<!-- Desktop Navigation -->
 			<nav class="hidden items-center gap-1 lg:flex">
-				<ProductsDropdown
+				<NavMenu
 					label={nav.products}
 					hint={nav.productsHint}
 					items={[
@@ -38,10 +39,12 @@
 						{ label: nav.astra, href: href(TOP_LINKS.astra) }
 					]}
 				/>
-				<IndustriesDropdown translations={t.common} />
-				<a href="/{lang}/blog" class={buttonVariants({ variant: 'ghost' })}> Blog </a>
-				<a href="/{lang}/news" class={buttonVariants({ variant: 'ghost' })}> News </a>
-				<a href="/{lang}/company" class={buttonVariants({ variant: 'ghost' })}> Company </a>
+				<NavMenu label={nav.useCases} items={places} />
+				{#each links as link (link.id)}
+					<a href={link.href} class={buttonVariants({ variant: 'ghost', class: 'px-3' })}
+						>{link.label}</a
+					>
+				{/each}
 				<ThemeToggle />
 				<a
 					href={otherLanguagePath($page.url.pathname, lang, $page.data.alternateLang)}
