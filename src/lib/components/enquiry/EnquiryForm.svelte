@@ -95,6 +95,8 @@
 	<input type="hidden" name="lang" value={lang} />
 	<input type="hidden" name="sf_page" value={page.url.pathname} />
 	<input type="hidden" name="sf_door" value={door} />
+	<!-- Always empty for visitors; the monthly self-test posts "1" -->
+	<input type="hidden" name="sf_test" value="" />
 	<label class="hidden"
 		>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label
 	>
