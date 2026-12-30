@@ -127,6 +127,22 @@ thumbnail:
 Post content here...
 ```
 
+### Demo video
+
+The home page shows the latest published entry of `src/lib/video/videos.json` (fields: `schema.ts` beside it), and nothing while there is none. To publish a video:
+
+1. Add an entry without `publishedOn`, and the files it names: the poster and, for the provider `file`, the video in `static/`.
+2. Make the transcript on your own machine, for example with [Whisper](https://github.com/openai/whisper), which writes `walk.tsv` here. Correct the text, then translate it into the other language with the same time marks.
+
+   ```bash
+   whisper walk.mp4 --language ja --output_format tsv &&
+     awk -F'\t' 'NR > 1 { s = int($1 / 1000); printf "%02d:%02d %s\n", s / 60, s % 60, $3 }' walk.tsv \
+     > src/lib/video/transcripts/walk.ja.txt
+   ```
+
+3. Write and check the subtitles: `pnpm run subtitles <video id>`. For a YouTube video, upload these files there too.
+4. Set `publishedOn`. The unit tests fail if a file is missing or the subtitles are older than the transcript.
+
 ### Translations
 
 1. Add new translation keys in `src/lib/i18n/translations/`

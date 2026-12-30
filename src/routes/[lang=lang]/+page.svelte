@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Hero from '$lib/components/top/Hero.svelte';
 	import Doors from '$lib/components/top/Doors.svelte';
+	import DemoVideo from '$lib/components/video/DemoVideo.svelte';
 	import NextShow from '$lib/components/top/NextShow.svelte';
 	import Stats from '$lib/components/top/Stats.svelte';
 	import BackedBy from '$lib/components/home/BackedBy.svelte';
@@ -40,6 +41,7 @@
 
 <Hero />
 <Doors />
+<DemoVideo />
 <NextShow shows={data.shows} />
 <Stats />
 <BackedBy />
