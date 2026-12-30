@@ -25,7 +25,7 @@ export function otherLanguage(lang: string): 'en' | 'ja' {
 }
 
 /**
- * Language switch target. Blog/news posts don't always exist in both languages
+ * Language switch target. Posts and shows don't always exist in both languages
  * (their page data carries `alternateLang: null` then), so those fall back to
  * the other language's listing page instead of a 404. Static pages that exist in
  * one language only fall back to the other language's home page.
@@ -37,7 +37,7 @@ export function otherLanguagePath(
 ): string {
 	const other = otherLanguage(lang);
 	const rest = pathname.replace(/^\/(ja|en)/, '') || '/';
-	const post = rest.match(/^\/(blog|news)\/[^/]+/);
+	const post = rest.match(/^\/(blog|news|shows)\/[^/]+/);
 	if (post && alternateLang === null) return `/${other}/${post[1]}/`;
 	const page = pageByPath(rest);
 	if (page && !page.langs.includes(other)) return `/${other}/`;

@@ -1,8 +1,8 @@
 import { expect, test, type APIRequestContext } from '@playwright/test';
 
 const LANGUAGES = ['en', 'ja'] as const;
-const SECTIONS = ['news', 'blog'] as const;
-const POST = /^\/(en|ja)\/(news|blog)\/[^/]+\/$/;
+const SECTIONS = ['news', 'blog', 'shows'] as const;
+const POST = /^\/(en|ja)\/(news|blog|shows)\/[^/]+\/$/;
 
 const withSlash = (path: string) => (path.endsWith('/') ? path : `${path}/`);
 
