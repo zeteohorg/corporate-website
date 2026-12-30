@@ -3,3 +3,12 @@
 # The English press release PDF prints https://zeteoh.com/press/ (no language prefix).
 # Exact path only: files under /press/<release>/ must not be redirected.
 /press /en/press/ 301
+
+# Root address: answer in the visitor's language, without running a function.
+# First match wins, so the English rule must stay above the catch-all. The host
+# compares only the first language of Accept-Language (en also covers en-US, en-GB)
+# and passes the query string on. "!" is required: the prerendered fallback page
+# exists at the same path and would be served instead of an unforced rule.
+# Keep in step with chooseLanguage() in src/lib/utils/language.ts.
+/ /en/ 302! Language=en
+/ /ja/ 302!
