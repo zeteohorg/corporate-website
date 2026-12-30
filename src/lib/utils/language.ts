@@ -1,22 +1,20 @@
-import { browser } from '$app/environment';
+export type Language = 'en' | 'ja';
 
-export function getPreferredLanguage(): 'en' | 'ja' {
-	if (!browser) return 'en';
+/**
+ * Language for a visitor who opens an address without a language prefix: a valid
+ * stored choice, else English when the first browser language is English, else
+ * Japanese. Only the first language counts, like the host's rules in `_redirects`.
+ */
+export function chooseLanguage(languages: readonly string[], stored?: string | null): Language {
+	if (stored === 'en' || stored === 'ja') return stored;
+	return languages[0]?.split('-')[0].toLowerCase() === 'en' ? 'en' : 'ja';
+}
 
-	// Check localStorage first
-	const storedLang = localStorage.getItem('preferredLanguage');
-	if (storedLang === 'ja' || storedLang === 'en') {
-		return storedLang as 'en' | 'ja';
-	}
-
-	// Check browser languages
-	const browserLangs = navigator.languages || [navigator.language];
-	for (const lang of browserLangs) {
-		const primaryLang = lang.split('-')[0].toLowerCase();
-		if (primaryLang === 'ja') return 'ja';
-	}
-
-	return 'en';
+/** chooseLanguage() for the current browser; on the server no language is known. */
+export function getPreferredLanguage(): Language {
+	if (typeof window === 'undefined') return chooseLanguage([]);
+	const languages = navigator.languages?.length ? navigator.languages : [navigator.language];
+	return chooseLanguage(languages, localStorage.getItem('preferredLanguage'));
 }
 
 /** The same page in the other language: /ja/blog/ ↔ /en/blog/ */
