@@ -1,6 +1,12 @@
 export type Door = 'site' | 'embed' | '';
 export type FieldErrors = Partial<Record<string, 'required' | 'invalidEmail'>>;
 
+/** The door named in the address (`?door=embed`); '' when missing or unknown. */
+export function parseDoor(params: URLSearchParams): Door {
+	const door = params.get('door');
+	return door === 'site' || door === 'embed' ? door : '';
+}
+
 export function validate(data: FormData): FieldErrors {
 	const errors: FieldErrors = {};
 	for (const field of ['name', 'email', 'company']) {

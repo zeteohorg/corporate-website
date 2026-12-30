@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Hero from '$lib/components/top/Hero.svelte';
+	import Doors from '$lib/components/top/Doors.svelte';
 	import Stats from '$lib/components/top/Stats.svelte';
 	import BackedBy from '$lib/components/home/BackedBy.svelte';
 	import Problem from '$lib/components/top/Problem.svelte';
@@ -37,6 +38,7 @@
 </svelte:head>
 
 <Hero />
+<Doors />
 <Stats />
 <BackedBy />
 <Problem />

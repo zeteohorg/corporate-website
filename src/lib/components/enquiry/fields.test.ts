@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { buildBody, validate } from './fields';
+import { buildBody, parseDoor, validate } from './fields';
 
 function form(...extra: [string, string][]) {
 	const data = new FormData();
@@ -16,6 +16,18 @@ it('requires name, email and company', () => {
 
 it.each(['a', 'a@b', 'a b@example.com', '@example.com'])('rejects the address %s', (email) => {
 	expect(validate(form(['email', email]))).toEqual({ email: 'invalidEmail' });
+});
+
+it.each([
+	['?door=embed', 'embed'],
+	['?utm_source=x&door=site', 'site'],
+	['', ''],
+	['?door=', ''],
+	['?door=other', ''],
+	['?door=EMBED', ''],
+	['?door=other&door=embed', '']
+])('reads the door from "%s"', (query, door) => {
+	expect(parseDoor(new URLSearchParams(query))).toBe(door);
 });
 
 it.each(['site', 'embed', ''] as const)('sends the path without query, and door "%s"', (door) => {
