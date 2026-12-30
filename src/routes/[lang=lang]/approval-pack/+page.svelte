@@ -2,7 +2,9 @@
 	import EnquiryForm from '$lib/components/enquiry/EnquiryForm.svelte';
 	import Fact from '$lib/facts/Fact.svelte';
 	import { SITE_ORIGIN } from '$lib/origin';
+	import { trackClick } from '$lib/analytics';
 	import { ja as t, type Cell } from './copy';
+	import pdf from './pdf.json';
 
 	const canonicalUrl = `${SITE_ORIGIN}/ja/approval-pack/`;
 </script>
@@ -58,9 +60,19 @@
 	<div class="mx-auto max-w-[840px]">
 		<h1 class="z-h2">{t.title}</h1>
 		<p class="z-lead text-z-text-sub mt-4">{t.lead}</p>
-		<button type="button" class="screen-only z-btn z-btn-secondary mt-6" onclick={() => print()}>
-			{t.print}
-		</button>
+		<div class="screen-only mt-6 flex flex-wrap gap-3">
+			<a
+				href="/downloads/zeteoh-approval-pack-ja.pdf"
+				download
+				class="z-btn z-btn-primary"
+				use:trackClick={{ name: 'Pack: Download' }}
+			>
+				{t.download}（{Math.ceil(pdf.bytes / 1024).toLocaleString('ja-JP')} KB）
+			</a>
+			<button type="button" class="z-btn z-btn-secondary" onclick={() => print()}>
+				{t.print}
+			</button>
+		</div>
 
 		<section aria-labelledby="overview">
 			{@render intro(t.overview, 'overview')}
@@ -110,7 +122,7 @@
 			{@render intro(t.contact, 'contact')}
 			{@render table(t.contact.title, t.contact.rows)}
 			<div class="screen-only mt-8">
-				<EnquiryForm door="site" idPrefix="approval-pack" />
+				<EnquiryForm door="quote" idPrefix="approval-pack" />
 			</div>
 		</section>
 	</div>
@@ -156,6 +168,8 @@
 			page: approval-pack;
 			max-width: none;
 			padding: 0;
+			/* The PDF is printed from this page: same font on every machine */
+			font-family: 'Noto Sans JP', sans-serif;
 			font-size: 10pt;
 		}
 

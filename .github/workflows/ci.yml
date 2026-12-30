@@ -49,6 +49,8 @@ jobs:
         run: pnpm exec vitest run
       - name: Copy check (wording and figures)
         run: pnpm run check:copy
+      - name: Approval pack check (the PDF matches the page)
+        run: pnpm run check:pack
       - name: Install Chromium
         run: pnpm exec playwright install --with-deps --only-shell chromium
       - name: Browser tests

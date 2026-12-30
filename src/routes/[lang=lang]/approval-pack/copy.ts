@@ -26,7 +26,8 @@ export const ja = {
 	},
 	title: '屋内位置測位「TRAILS」「Astra」導入検討資料',
 	lead: '稟議書の添付資料や社内でのご説明に使えるよう、導入の検討に必要な情報をまとめました。',
-	print: '印刷・PDFで保存する',
+	download: 'PDFをダウンロード',
+	print: '印刷する',
 	headers: { item: '項目', content: '内容' },
 	overview: {
 		title: '何ができるか',
