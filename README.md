@@ -47,8 +47,8 @@ This is the official corporate website for Zeteoh, built with modern web technol
 
 ### Prerequisites
 
-- Node.js 18.x or higher
-- pnpm 8.x or higher
+- Node.js 22.12 or higher
+- pnpm 10.x (the version used in CI)
 
 ### Setup
 
@@ -80,6 +80,28 @@ PUBLIC_ORIGIN=http://localhost:5173
 ```
 
 For production, set the appropriate values in your hosting platform.
+
+## ✅ Checks
+
+GitHub Actions runs these checks on every pull request and on every push to `main` (see `.github/workflows/ci.yml`).
+
+| Check         | Command                     | Blocks a pull request |
+| ------------- | --------------------------- | --------------------- |
+| Build         | `pnpm run build`            | Yes                   |
+| Unit tests    | `pnpm exec vitest run`      | Yes                   |
+| Browser tests | `pnpm exec playwright test` | Yes                   |
+| Type check    | `pnpm run check`            | No                    |
+| Lint          | `pnpm run lint`             | No                    |
+
+The type check and lint already report errors on `main`, so they do not block for now. Do not add new ones.
+
+The browser tests need Chromium once: `pnpm exec playwright install chromium`. They build the site and serve it on port 4173. Set `PREVIEW_PORT` to use another port:
+
+```bash
+PREVIEW_PORT=4301 pnpm exec playwright test
+```
+
+The build needs `PUBLIC_ORIGIN` and `PUBLIC_SITE_URL` in `.env` or in the environment.
 
 ## 📝 Content Management
 
