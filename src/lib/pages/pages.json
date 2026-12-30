@@ -74,6 +74,19 @@
 		}
 	},
 	{
+		"id": "plants",
+		"path": "/industries/plants/",
+		"langs": ["ja"],
+		"label": {
+			"en": "Plants (Japanese)",
+			"ja": "プラント"
+		},
+		"nav": {
+			"group": "places",
+			"order": 6
+		}
+	},
+	{
 		"id": "blog",
 		"path": "/blog/",
 		"langs": ["en", "ja"],
