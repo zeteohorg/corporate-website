@@ -5,8 +5,9 @@ import type { Language } from '../../../lib/utils/language';
  * What an integrator can ask for. To change what the page says about an item, change its
  * `status` here: both languages follow.
  *
- * `ask` means that the site makes no statement yet. The `question` column holds questions
- * to settle together, never an answer.
+ * `ask` means that the site publishes no answer for use inside another company's product, even
+ * where it makes a statement about use on a site. The `question` column holds questions to
+ * settle together, never an answer.
  */
 export type Status = 'available' | 'on-request' | 'planned' | 'ask';
 type Item = { id: string; status: Status } & Record<Language, { name: string; question: string }>;
@@ -172,7 +173,7 @@ export const en: GuideContent = {
 			heading: 'What does an integrator typically need?',
 			paragraphs: [
 				'These are the points that usually need settling before positioning is built into a product. The questions can help you prepare for the first conversation; you do not need every answer to contact us.',
-				'“Ask us” means that we have not published an answer. It does not mean that the item is available.'
+				'“Ask us” means that we have not published an answer for use inside another company’s product, even where we publish one for use on a site. It does not mean that the item is available.'
 			],
 			table: {
 				caption: 'Points to settle before building positioning in',
@@ -262,7 +263,7 @@ export const ja: GuideContent = {
 			heading: '組み込みにあたって、一般的に何が必要ですか？',
 			paragraphs: [
 				'位置測位を製品に組み込む前に、確認しておくことの多い項目です。最初のご相談の準備としてご活用ください。すべての答えがそろっていなくても、お問い合わせいただけます。',
-				'「お問い合わせください」は、当社がまだ回答を公開していない項目です。提供をお約束するものではありません。'
+				'「お問い合わせください」は、他社の製品に組み込む場合の回答を、当社がまだ公開していない項目です。現場で使う場合の情報を公開している項目も含まれます。提供をお約束するものではありません。'
 			],
 			table: {
 				caption: '組み込みの前に確認しておきたい項目',

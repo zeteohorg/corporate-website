@@ -47,12 +47,17 @@ describe('tunnels page', () => {
 		}
 	});
 
-	it('links to the news post about the trial it mentions', () => {
-		const slugs = Object.keys(import.meta.glob('/src/content/news/ja/*.mdx')).map(
-			(path) => `/ja/news/${path.split('/').pop()?.replace('.mdx', '')}/`
-		);
-		for (const { href } of ja.posts ?? []) expect(slugs).toContain(href);
+	it('links to the published news post about the trial it mentions', () => {
+		const posts = import.meta.glob<string>('/src/content/news/ja/*.mdx', {
+			eager: true,
+			query: '?raw',
+			import: 'default'
+		});
 		expect(ja.posts).toHaveLength(1);
+		for (const { href } of ja.posts ?? []) {
+			const slug = href.replace('/ja/news/', '').replace(/\/$/, '');
+			expect(posts[`/src/content/news/ja/${slug}.mdx`]).toContain('\npublished: true\n');
+		}
 	});
 
 	it('has no figure typed by hand', () => {

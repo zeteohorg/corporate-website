@@ -40,11 +40,16 @@ describe('guide for after a beacon trial', () => {
 
 	it('links to the upkeep guide and to a published comparison article', () => {
 		expect(ja.related).toContain('beacon-upkeep');
-		const posts = Object.keys(import.meta.glob('/src/content/blog/ja/*.mdx')).map((file) =>
-			file.replace('/src/content/blog/ja/', '/ja/blog/').replace('.mdx', '/')
-		);
+		const posts = import.meta.glob<string>('/src/content/blog/ja/*.mdx', {
+			eager: true,
+			query: '?raw',
+			import: 'default'
+		});
 		expect(ja.posts).toHaveLength(1);
-		for (const { href } of ja.posts ?? []) expect(posts).toContain(href);
+		for (const { href } of ja.posts ?? []) {
+			const slug = href.replace('/ja/blog/', '').replace(/\/$/, '');
+			expect(posts[`/src/content/blog/ja/${slug}.mdx`]).toContain('\npublished: true\n');
+		}
 	});
 
 	it('has no figure typed by hand', () => {
