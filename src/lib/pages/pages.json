@@ -173,5 +173,18 @@
 			"group": "resources",
 			"order": 6
 		}
+	},
+	{
+		"id": "limits",
+		"path": "/limits/",
+		"langs": ["en", "ja"],
+		"label": {
+			"en": "Limits",
+			"ja": "できないこと"
+		},
+		"nav": {
+			"group": "resources",
+			"order": 7
+		}
 	}
 ]

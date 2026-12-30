@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	compareWithBaseline,
 	findFigures,
+	findStaleReviews,
 	findUnregistered,
 	findWording,
 	postText,
@@ -130,5 +131,19 @@ describe('baseline', () => {
 
 	it('counts entries that are gone', () => {
 		expect(compareWithBaseline([], [violation])).toEqual({ added: [], remaining: 0, fixed: 1 });
+	});
+});
+
+describe('review dates', () => {
+	const stale = (source: string) => findStaleReviews(source, '2026-12-31');
+
+	it('reports a date older than twelve months, as a field or a constant', () => {
+		expect(stale("reviewedOn: '2025-12-30'")).toEqual(['2025-12-30']);
+		expect(stale("const reviewedOn = '2024-02-29';")).toEqual(['2024-02-29']);
+	});
+
+	it('accepts a date up to twelve months old', () => {
+		expect(stale("reviewedOn: '2025-12-31'")).toEqual([]);
+		expect(stale('reviewedOn: string')).toEqual([]);
 	});
 });

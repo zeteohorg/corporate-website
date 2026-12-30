@@ -1,6 +1,7 @@
 /**
  * Fails on new visitor-facing text that uses wording we avoid, or states a figure missing
- * from src/lib/facts/facts.json. Rules and matching: src/lib/facts/copy-check.ts.
+ * from src/lib/facts/facts.json. Warns about guide pages not reviewed for twelve months.
+ * Rules and matching: src/lib/facts/copy-check.ts.
  *
  *   pnpm run check:copy                     check
  *   pnpm run check:copy --update-baseline   record the current violations as accepted
@@ -9,6 +10,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { globSync } from 'glob';
 import {
 	compareWithBaseline,
+	findStaleReviews,
 	findUnregistered,
 	findWording,
 	postText,
@@ -50,6 +52,14 @@ for (const { pattern, extract, figures } of sources) {
 		for (const match of findUnregistered(file, segments, facts)) {
 			violations.push({ file, rule: 'figure', ...match });
 		}
+	}
+}
+
+// A warning only: a date that passes must not block unrelated work.
+const today = new Date().toISOString().slice(0, 10);
+for (const file of globSync('src/**/copy.ts', { posix: true }).sort()) {
+	for (const date of findStaleReviews(read(file), today)) {
+		console.warn(`${file}  warning: last reviewed on ${date}, more than twelve months ago`);
 	}
 }
 
