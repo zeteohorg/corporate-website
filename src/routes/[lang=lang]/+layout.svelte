@@ -4,6 +4,7 @@
 	import { translations } from '$lib/i18n/translations';
 	import { SITE_ORIGIN } from '$lib/origin';
 	import { alternatesFor } from '$lib/pages/registry';
+	import { breadcrumbs, organization, webPage, webSite } from '$lib/seo/jsonld';
 
 	let { children } = $props();
 
@@ -18,19 +19,22 @@
 
 	const lang = $derived($page.params.lang === 'ja' ? 'ja' : 'en');
 
-	const organizationSchema = $derived({
-		'@context': 'https://schema.org',
-		'@type': 'Organization',
-		name: 'Zeteoh, Inc.',
-		alternateName: ['zeteoh', 'zeteoh株式会社'],
-		url: SITE_ORIGIN,
-		logo: `${SITE_ORIGIN}/images/kana-logo-bl.png`,
-		sameAs: ['https://x.com/zeteoh_ai', 'https://jp.linkedin.com/company/zeteoh']
-	});
+	// Blog and news posts are not in the page registry: they get no WebPage or
+	// BreadcrumbList here and emit their own data in their +page.svelte.
+	const schemas = $derived(
+		[
+			organization(),
+			webSite(lang),
+			webPage(pathWithoutLangPrefix, lang),
+			breadcrumbs(pathWithoutLangPrefix, lang)
+		].filter((schema) => schema !== undefined)
+	);
 </script>
 
 <svelte:head>
-	<JsonLd schema={organizationSchema} />
+	{#each schemas as schema (schema['@type'])}
+		<JsonLd {schema} />
+	{/each}
 	{#if !isPerSlugContentRoute}
 		{#each alternatesFor(pathWithoutLangPrefix) as { hreflang, path } (hreflang)}
 			<link rel="alternate" {hreflang} href={`${SITE_ORIGIN}${path}`} />
